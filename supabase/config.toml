@@ -1,0 +1,82 @@
+# Supabase CLI configuration for Smoke.
+# Edge Functions check the signed-in user themselves (api.auth.me()), so the
+# gateway's JWT check is off; some functions are also called before login.
+project_id = "smoke"
+
+[functions.addFeedComment]
+verify_jwt = false
+
+[functions.addMachineWithReward]
+verify_jwt = false
+
+[functions.adminAdjustPoints]
+verify_jwt = false
+
+[functions.changeUserEmail]
+verify_jwt = false
+
+[functions.deleteFeedPost]
+verify_jwt = false
+
+[functions.deleteUserAccount]
+verify_jwt = false
+
+[functions.fetchNearbyMachines]
+verify_jwt = false
+
+[functions.fetchNearbyShops]
+verify_jwt = false
+
+[functions.getFriendFeed]
+verify_jwt = false
+
+[functions.getLeaderboard]
+verify_jwt = false
+
+[functions.getPublicAppSettings]
+verify_jwt = false
+
+[functions.getUserInventory]
+verify_jwt = false
+
+[functions.getUserProfile]
+verify_jwt = false
+
+[functions.openCase]
+verify_jwt = false
+
+[functions.purchaseShopItem]
+verify_jwt = false
+
+[functions.removeFriend]
+verify_jwt = false
+
+[functions.reportMachineStatus]
+verify_jwt = false
+
+[functions.respondFriendRequest]
+verify_jwt = false
+
+[functions.respondTradeOffer]
+verify_jwt = false
+
+[functions.searchUsers]
+verify_jwt = false
+
+[functions.selectTitle]
+verify_jwt = false
+
+[functions.sendFriendRequest]
+verify_jwt = false
+
+[functions.sendTradeOffer]
+verify_jwt = false
+
+[functions.setUsername]
+verify_jwt = false
+
+[functions.toggleFeedReaction]
+verify_jwt = false
+
+[functions.updateAppSettings]
+verify_jwt = false
