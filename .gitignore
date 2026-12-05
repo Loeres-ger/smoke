@@ -33,3 +33,6 @@ supabase/.branches
 *.sw?
 
 .vite
+
+# Local Netlify folder
+.netlify
