@@ -21,7 +21,7 @@ export default function ProfileHeader({ profile, rank }) {
         </div>
         <div className="text-center">
           <p className="text-[#FF8A00] text-xl font-bold">{formatNumber(profile.coins)}</p>
-          <p className="text-white/40 text-xs">Münzen</p>
+          <p className="text-white/40 text-xs">Kippenstummel</p>
         </div>
         <div className="text-center">
           <p className="text-[#FF8A00] text-xl font-bold">{profile.machines_count || 0}</p>

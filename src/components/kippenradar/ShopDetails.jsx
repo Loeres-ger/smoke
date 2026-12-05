@@ -20,6 +20,10 @@ export default function ShopDetails({ shop, isAuthed, onClose, onReport, onLogin
     unknown: { text: 'Öffnungszeiten unbekannt', cls: 'bg-white/10 text-white/50' },
   };
   const status = statusInfo[shop.status] || statusInfo.unknown;
+  const statusText = !shop.next_change ? status.text
+    : shop.status === 'closed' ? `${status.text} · öffnet ${shop.next_change}`
+    : shop.status === 'unknown' ? status.text
+    : `${status.text} · bis ${shop.next_change}`;
 
   return (
     <div className="absolute bottom-0 left-0 right-0 z-[1001] bg-[#1F2228] rounded-t-2xl p-5 pb-[calc(env(safe-area-inset-bottom)_+_1.5rem)] kr-slide-up">
@@ -40,7 +44,7 @@ export default function ShopDetails({ shop, isAuthed, onClose, onReport, onLogin
 
       <div className="mb-4">
         <span className={`inline-block px-2.5 py-1 text-xs font-medium rounded-md ${status.cls}`}>
-          {status.text}
+          {statusText}
         </span>
       </div>
 

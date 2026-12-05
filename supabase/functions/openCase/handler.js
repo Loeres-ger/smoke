@@ -20,7 +20,7 @@ export default async function(req) {
     const profile = profiles[0];
 
     if ((profile.coins || 0) < pack.price) {
-      return Response.json({ error: 'Nicht genug Münzen.' }, { status: 400 });
+      return Response.json({ error: 'Nicht genug Kippenstummel.' }, { status: 400 });
     }
 
     const titles = await api.asServiceRole.entities.ShopItem.filter({ type: 'title', case_id, active: true });
@@ -28,22 +28,20 @@ export default async function(req) {
       return Response.json({ error: 'Diese Schachtel enthält noch keine Sammlerstücke.' }, { status: 400 });
     }
 
-    const owned = await api.asServiceRole.entities.UserItem.filter({ owner_id: user.id });
-    const ownedIds = new Set(owned.map((o) => o.shop_item_id));
-    const pool = titles.filter((t) => !ownedIds.has(t.id));
-    if (pool.length === 0) {
-      return Response.json({ error: 'Du besitzt bereits alle Sammlerstücke dieser Schachtel.' }, { status: 400 });
-    }
-
-    // Weighted draw — rarity "1 aus X" becomes the weight 1/X, so higher X is rarer.
-    const weights = pool.map((t) => 1 / Math.max(1, t.rarity || 1));
+    // Duplicates are allowed, so every draw uses the pack's published odds:
+    // "rarity" is the exact "1 aus X" chance and the odds of a pack sum to 1.
+    const weights = titles.map((t) => 1 / Math.max(1, t.rarity || 1));
     const total = weights.reduce((a, b) => a + b, 0);
     let roll = Math.random() * total;
-    let won = pool[pool.length - 1];
-    for (let i = 0; i < pool.length; i++) {
+    let wonIndex = titles.length - 1;
+    for (let i = 0; i < titles.length; i++) {
       roll -= weights[i];
-      if (roll <= 0) { won = pool[i]; break; }
+      if (roll <= 0) { wonIndex = i; break; }
     }
+    const won = titles[wonIndex];
+    const chance = weights[wonIndex] / total;
+
+    const alreadyOwned = await api.asServiceRole.entities.UserItem.filter({ owner_id: user.id, shop_item_id: won.id });
 
     const newCoins = (profile.coins || 0) - pack.price;
     await api.asServiceRole.entities.UserProfile.update(profile.id, { coins: newCoins });
@@ -72,6 +70,8 @@ export default async function(req) {
         icon: won.icon || '',
         description: won.description || '',
         rarity: won.rarity || 1,
+        chance,
+        duplicate: alreadyOwned.length > 0,
       },
     });
   } catch (error) {

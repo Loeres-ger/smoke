@@ -54,7 +54,7 @@ export default function MenuDrawer() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="w-11 h-11 bg-[#0E1013]/80 backdrop-blur-sm rounded-lg flex items-center justify-center text-white/80 hover:bg-[#1F2228] transition-colors pointer-events-auto"
+        className="pointer-events-auto flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-background/95 text-foreground shadow-lg ring-1 ring-black/5 backdrop-blur transition-transform active:scale-95"
         aria-label="Menü"
       >
         <Menu size={20} />

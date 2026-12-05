@@ -8,7 +8,7 @@ export default async function(req) {
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await req.json();
-    const validation = isUsernameValid(body.username);
+    const validation = isUsernameValid(body.username, { isAdmin: user.role === 'admin' });
     if (!validation.valid) return Response.json({ error: validation.error }, { status: 400 });
 
     // Check uniqueness across all profiles

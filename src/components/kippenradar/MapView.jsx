@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Circle, useMap } from 'react-leaflet';
+import { MapContainer, Marker, Circle, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import VectorBasemap from './VectorBasemap';
 
 const userIcon = L.divIcon({
   className: 'kr-user-marker',
@@ -51,6 +52,21 @@ const shopClosingIcon = L.divIcon({
   iconSize: [28, 28],
   iconAnchor: [14, 14],
 });
+
+// Leaflet measures its container only once. The page slides in when the map is
+// created, so the first measurement is too small and only a strip of tiles
+// loads. Re-measure whenever the container's size changes.
+function SizeWatcher() {
+  const map = useMap();
+
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
+  }, [map]);
+
+  return null;
+}
 
 function MapController({ center, searchLocation, selectedMachine, selectedShop, recenterKey }) {
   const map = useMap();
@@ -104,11 +120,8 @@ export default function MapView({ userLocation, searchLocation, machines, shops,
       className="w-full h-full"
       style={{ background: '#0E1013' }}
     >
-      <TileLayer
-        url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
-        attribution='Tiles &copy; Esri'
-        className="kr-dark-tiles"
-      />
+      <VectorBasemap />
+      <SizeWatcher />
       <MapController center={userLocation} searchLocation={searchLocation} selectedMachine={selectedMachine} selectedShop={selectedShop} recenterKey={recenterKey} />
 
       {userLocation && (

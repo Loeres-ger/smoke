@@ -61,7 +61,7 @@ export default function AdminGamificationUsers() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-white text-sm font-medium truncate">{p.username}</p>
-                <p className="text-white/40 text-xs">{p.points} Punkte · {p.coins} Münzen</p>
+                <p className="text-white/40 text-xs">{p.points} Punkte · {p.coins} Stummel</p>
               </div>
               {userMap.get(p.created_by_id)?.role === 'admin' && (
                 <span className="text-[10px] uppercase tracking-wide text-[#FF8A00] font-semibold shrink-0">Admin</span>
@@ -141,7 +141,7 @@ function AdjustModal({ profile, targetUser, isSelf, onClose, onUpdated }) {
           </div>
           <div className="bg-[#0E1013] rounded-lg p-3 text-center">
             <p className="text-[#FF8A00] text-xl font-bold">{profile.coins}</p>
-            <p className="text-white/40 text-xs">Münzen</p>
+            <p className="text-white/40 text-xs">Kippenstummel</p>
           </div>
         </div>
         {targetUser && (
@@ -168,7 +168,7 @@ function AdjustModal({ profile, targetUser, isSelf, onClose, onUpdated }) {
               className="w-full bg-[#0E1013] text-white px-3 py-2.5 rounded-lg border border-white/10" />
           </div>
           <div>
-            <label className="text-white/40 text-sm mb-1 block">Kontostand (Münzen)</label>
+            <label className="text-white/40 text-sm mb-1 block">Kontostand (Kippenstummel)</label>
             <div className="flex items-center gap-2">
               <input type="number" value={coinsValue} onChange={(e) => setCoinsValue(e.target.value)}
                 className="w-full bg-[#0E1013] text-white px-3 py-2.5 rounded-lg border border-white/10" />

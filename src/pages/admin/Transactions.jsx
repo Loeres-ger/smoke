@@ -35,7 +35,7 @@ export default function AdminTransactions() {
         </button>
         <button onClick={() => setType('currency')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium ${type === 'currency' ? 'bg-[#FF8A00] text-white' : 'bg-[#14171B] text-white/60'}`}>
-          <Coins size={16} /> Münzen
+          <Coins size={16} /> Kippenstummel
         </button>
       </div>
 

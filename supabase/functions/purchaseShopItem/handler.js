@@ -20,7 +20,7 @@ export default async function(req) {
     const profile = profiles[0];
 
     if ((profile.coins || 0) < item.price) {
-      return Response.json({ error: 'Nicht genug Münzen.' }, { status: 400 });
+      return Response.json({ error: 'Nicht genug Kippenstummel.' }, { status: 400 });
     }
 
     // Check if already owned

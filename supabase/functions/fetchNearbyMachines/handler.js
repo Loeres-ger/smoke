@@ -24,7 +24,8 @@ export default async function(req) {
       try {
         const response = await fetch(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          // overpass-api.de rejects requests without a User-Agent.
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'Smoke-App/1.0' },
           body: 'data=' + encodeURIComponent(query)
         });
 

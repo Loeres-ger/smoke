@@ -44,18 +44,6 @@ export default async function(req) {
       return Response.json({ error: 'Der gewünschte Artikel ist nicht mehr verfügbar.' }, { status: 400 });
     }
 
-    // Each collectible stays unique — nobody may end up owning it twice.
-    const [mine, theirs] = await Promise.all([
-      api.asServiceRole.entities.UserItem.filter({ owner_id: offer.to_user_id, shop_item_id: offered[0].shop_item_id }),
-      api.asServiceRole.entities.UserItem.filter({ owner_id: offer.from_user_id, shop_item_id: requested[0].shop_item_id }),
-    ]);
-    if (mine.length > 0) {
-      return Response.json({ error: 'Du besitzt dieses Sammlerstück bereits.' }, { status: 409 });
-    }
-    if (theirs.length > 0) {
-      return Response.json({ error: 'Der andere Nutzer besitzt dieses Sammlerstück bereits.' }, { status: 409 });
-    }
-
     await api.asServiceRole.entities.UserItem.delete(offered[0].id);
     await api.asServiceRole.entities.UserItem.delete(requested[0].id);
 
@@ -72,15 +60,18 @@ export default async function(req) {
       shop_item_icon: requested[0].shop_item_icon || '',
     });
 
-    // Clear a worn title that just changed hands.
-    const [fromProfiles, toProfiles] = await Promise.all([
+    // Titles can be owned more than once, so a worn title is only cleared when
+    // its last copy changed hands.
+    const [fromProfiles, toProfiles, fromLeft, toLeft] = await Promise.all([
       api.asServiceRole.entities.UserProfile.filter({ created_by_id: offer.from_user_id }),
       api.asServiceRole.entities.UserProfile.filter({ created_by_id: offer.to_user_id }),
+      api.asServiceRole.entities.UserItem.filter({ owner_id: offer.from_user_id, shop_item_id: offered[0].shop_item_id }),
+      api.asServiceRole.entities.UserItem.filter({ owner_id: offer.to_user_id, shop_item_id: requested[0].shop_item_id }),
     ]);
-    if (fromProfiles[0]?.selected_item_id === offered[0].shop_item_id) {
+    if (fromProfiles[0]?.selected_item_id === offered[0].shop_item_id && fromLeft.length === 0) {
       await api.asServiceRole.entities.UserProfile.update(fromProfiles[0].id, { selected_item_id: '' });
     }
-    if (toProfiles[0]?.selected_item_id === requested[0].shop_item_id) {
+    if (toProfiles[0]?.selected_item_id === requested[0].shop_item_id && toLeft.length === 0) {
       await api.asServiceRole.entities.UserProfile.update(toProfiles[0].id, { selected_item_id: '' });
     }
 

@@ -8,7 +8,7 @@ import { toast } from '@/components/ui/use-toast';
 import LoginGate from '@/components/kippenradar/LoginGate';
 import SearchBar from '@/components/kippenradar/SearchBar';
 import MenuDrawer from '@/components/kippenradar/MenuDrawer';
-import { Plus, LocateFixed, Loader2 } from 'lucide-react';
+import { Plus, LocateFixed, Loader2, MapPinOff, X } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
 
@@ -42,36 +42,25 @@ export default function Home() {
     api.auth.isAuthenticated().then(setIsAuthed).catch(() => setIsAuthed(false));
   }, []);
 
+  // Machines and shops load independently: when one lookup fails (the public
+  // OpenStreetMap servers are often overloaded) the other still shows up.
+  const loadNearby = ([latitude, longitude]) => {
+    setLoadingMachines(true);
+    const params = { latitude, longitude, radius: 5000 };
+    Promise.allSettled([
+    api.functions.invoke('fetchNearbyMachines', params).then((res) => setOsmMachines(res.data.machines || [])),
+    api.functions.invoke('fetchNearbyShops', params).then((res) => setShops(res.data.shops || []))]
+    ).finally(() => setLoadingMachines(false));
+  };
+
   // Fetch OSM machines + shops when location is available
   useEffect(() => {
-    if (!userLocation) return;
-    setLoadingMachines(true);
-    Promise.all([
-    api.functions.invoke('fetchNearbyMachines', { latitude: userLocation[0], longitude: userLocation[1], radius: 5000 }),
-    api.functions.invoke('fetchNearbyShops', { latitude: userLocation[0], longitude: userLocation[1], radius: 5000 })]
-    ).
-    then(([mRes, sRes]) => {
-      setOsmMachines(mRes.data.machines || []);
-      setShops(sRes.data.shops || []);
-    }).
-    catch(() => {}).
-    finally(() => setLoadingMachines(false));
+    if (userLocation) loadNearby(userLocation);
   }, [userLocation?.[0], userLocation?.[1]]);
 
   // Fetch machines + shops around a searched location
   useEffect(() => {
-    if (!searchLocation) return;
-    setLoadingMachines(true);
-    Promise.all([
-    api.functions.invoke('fetchNearbyMachines', { latitude: searchLocation[0], longitude: searchLocation[1], radius: 5000 }),
-    api.functions.invoke('fetchNearbyShops', { latitude: searchLocation[0], longitude: searchLocation[1], radius: 5000 })]
-    ).
-    then(([mRes, sRes]) => {
-      setOsmMachines(mRes.data.machines || []);
-      setShops(sRes.data.shops || []);
-    }).
-    catch(() => {}).
-    finally(() => setLoadingMachines(false));
+    if (searchLocation) loadNearby(searchLocation);
   }, [searchLocation?.[0], searchLocation?.[1]]);
 
   // Fetch user-submitted machines
@@ -219,48 +208,49 @@ export default function Home() {
         recenterKey={recenterKey} />
       
 
-      {/* Top bar */}
-      <div className="absolute top-0 left-0 right-0 z-[1000] px-4 pb-4 pt-[calc(env(safe-area-inset-top)_+_1rem)] pointer-events-none">
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-2 pointer-events-auto">
-            <MenuDrawer />
-            
+      {/* Top bar: menu + search, notices underneath */}
+      <div className="absolute top-0 inset-x-0 z-[1000] px-3 pt-[calc(env(safe-area-inset-top)_+_0.75rem)] pointer-events-none">
+        <div className="mx-auto flex max-w-xl items-center gap-2 pointer-events-auto">
+          <MenuDrawer />
+          <SearchBar onSelectLocation={(loc) => {setSearchLocation(loc);setRecenterKey((k) => k + 1);}} />
+        </div>
 
-            
-          </div>
+        <div className="mt-2 flex flex-col items-center gap-2">
           {loadingMachines &&
-          <div className="bg-[#0E1013]/80 backdrop-blur-sm px-3 py-2 rounded-lg text-white/50 text-sm flex items-center gap-2">
-              <Loader2 size={14} className="animate-spin" /> Lade Automaten
+          <div className="flex items-center gap-2 rounded-full bg-background/95 px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-md ring-1 ring-black/5 backdrop-blur">
+              <Loader2 size={13} className="animate-spin" /> Lade Automaten
+            </div>
+          }
+          {locationError &&
+          <div className="pointer-events-auto flex max-w-xl items-center gap-2.5 rounded-full bg-background/95 py-1.5 pl-3.5 pr-1.5 text-xs text-muted-foreground shadow-md ring-1 ring-black/5 backdrop-blur">
+              <MapPinOff size={14} className="shrink-0 text-primary" />
+              <span>{locationError}</span>
+              <button
+                onClick={() => setLocationError(null)}
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full hover:bg-muted"
+                aria-label="Hinweis schließen">
+                <X size={14} />
+              </button>
             </div>
           }
         </div>
-        <div className="flex justify-center pointer-events-auto">
-          <SearchBar onSelectLocation={(loc) => {setSearchLocation(loc);setRecenterKey((k) => k + 1);}} />
-        </div>
       </div>
 
-      {/* Location error */}
-      {locationError &&
-      <div className="absolute top-16 left-4 right-4 z-[1000] bg-[#1F2228] text-white/70 p-3 rounded-lg text-sm text-center">
-          {locationError}
-        </div>
-      }
-
       {/* Floating buttons */}
-      <div className="absolute bottom-20 md:bottom-6 right-4 z-[1000] flex flex-col gap-3">
+      <div className="absolute bottom-20 md:bottom-6 right-4 z-[1000] flex flex-col items-center gap-3">
         {userLocation &&
         <button
           onClick={() => setRecenterKey((k) => k + 1)}
-          className="w-11 h-11 bg-[#1F2228] rounded-full flex items-center justify-center text-white/80 hover:bg-[#2A2D33] transition-colors shadow-lg">
-          
+          aria-label="Auf meinen Standort zentrieren"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-background text-foreground shadow-lg ring-1 ring-black/5 transition-transform active:scale-95">
             <LocateFixed size={20} />
           </button>
         }
         <button
           onClick={() => updateParams((p) => p.set(isAuthed ? 'add' : 'login', '1'))}
-          className="w-14 h-14 bg-[#FF8A00] rounded-full flex items-center justify-center text-white hover:bg-[#FF9D1A] transition-colors shadow-lg shadow-[#FF8A00]/30">
-          
-          <Plus size={28} />
+          aria-label="Automaten hinzufügen"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 transition-transform hover:brightness-105 active:scale-95">
+          <Plus size={26} strokeWidth={2.5} />
         </button>
       </div>
 

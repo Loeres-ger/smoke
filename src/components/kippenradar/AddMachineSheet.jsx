@@ -49,7 +49,7 @@ export default function AddMachineSheet({ userLocation, onClose, onSuccess }) {
       if (res.data.rankUp) {
         toast({ title: '🎉 Neuer Rang erreicht!', description: res.data.newRank?.name });
       } else {
-        toast({ title: 'Automat hinzugefügt!', description: `+${res.data.pointsAward} Punkte, +${res.data.coinsAward} Münzen` });
+        toast({ title: 'Automat hinzugefügt!', description: `+${res.data.pointsAward} Punkte, +${res.data.coinsAward} Kippenstummel` });
       }
 
       onSuccess();

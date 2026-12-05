@@ -86,7 +86,7 @@ export default function AdminShopItems() {
                   </span>
                 </p>
                 <p className="text-white/40 text-sm">
-                  {item.description} · {item.price} Münzen
+                  {item.description} · {item.price} Stummel
                   {item.type === 'title' && item.case_id && ` · 1 aus ${item.rarity || 1}`}
                   {item.type === 'case' && ` · ${items.filter((t) => t.case_id === item.id).length} Sammlerstücke`}
                 </p>
@@ -177,7 +177,7 @@ function ItemEditor({ item, cases, onSave, onClose }) {
             <input value={icon} onChange={(e) => setIcon(e.target.value)} className="w-full bg-[#0E1013] text-white px-3 py-2.5 rounded-lg border border-white/10" />
           </div>
           <div>
-            <label className="text-white/40 text-sm mb-1 block">Preis (Münzen)</label>
+            <label className="text-white/40 text-sm mb-1 block">Preis (Kippenstummel)</label>
             <input type="number" value={price} onChange={(e) => setPrice(Number(e.target.value))} className="w-full bg-[#0E1013] text-white px-3 py-2.5 rounded-lg border border-white/10" />
           </div>
 

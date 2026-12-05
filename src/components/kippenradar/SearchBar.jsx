@@ -50,34 +50,34 @@ export default function SearchBar({ onSelectLocation }) {
   };
 
   return (
-    <div ref={containerRef} className="relative w-full max-w-md">
-      <div className="flex items-center bg-[#1F2228] rounded-lg px-3 h-11 shadow-lg">
-        <Search size={18} className="text-white/40 shrink-0" />
+    <div ref={containerRef} className="relative min-w-0 flex-1">
+      <div className="flex h-12 items-center rounded-full bg-background/95 pl-4 pr-1 shadow-lg ring-1 ring-black/5 backdrop-blur">
+        <Search size={18} className="shrink-0 text-muted-foreground" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length && setOpen(true)}
           placeholder="Adresse oder Ort suchen…"
-          className="flex-1 bg-transparent text-white text-sm placeholder:text-white/30 px-2 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent px-2.5 text-[15px] text-foreground placeholder:text-muted-foreground focus:outline-none"
         />
-        {loading && <Loader2 size={16} className="text-white/40 animate-spin" />}
+        {loading && <Loader2 size={16} className="mr-3 animate-spin text-muted-foreground" />}
         {query && !loading && (
-          <button onClick={clear} className="text-white/40 hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center">
+          <button onClick={clear} aria-label="Suche leeren" className="flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
             <X size={16} />
           </button>
         )}
       </div>
 
       {open && results.length > 0 && (
-        <div className="absolute top-12 left-0 right-0 bg-[#1F2228] rounded-lg shadow-xl overflow-hidden z-[1001] max-h-72 overflow-y-auto scrollbar-none">
+        <div className="absolute left-0 right-0 top-14 z-[1001] max-h-72 overflow-hidden overflow-y-auto rounded-2xl bg-background shadow-xl ring-1 ring-black/5 scrollbar-none">
           {results.map((r) => (
             <button
               key={r.place_id}
               onClick={() => handleSelect(r)}
-              className="w-full flex items-start gap-2.5 px-3 py-2.5 text-left hover:bg-white/5 transition-colors border-b border-white/5 last:border-0"
+              className="flex w-full items-start gap-3 border-b border-border px-4 py-3 text-left transition-colors last:border-0 hover:bg-muted"
             >
-              <MapPin size={15} className="text-[#FF8A00] mt-0.5 shrink-0" />
-              <span className="text-white/80 text-sm leading-snug">{r.display_name}</span>
+              <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
+              <span className="text-sm leading-snug text-foreground">{r.display_name}</span>
             </button>
           ))}
         </div>

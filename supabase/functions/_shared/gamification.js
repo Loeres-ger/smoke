@@ -29,13 +29,18 @@ export const BLOCKED_WORDS = [
   "hure", "schlampe", "idiot", "verdammt", "scheisse", "pisser",
 ];
 
-export function isUsernameValid(username) {
+// Staff names an admin may take exactly as written (e.g. "Admin"); for everyone
+// else they stay blocked through BLOCKED_WORDS.
+const STAFF_NAMES = ["admin", "moderator", "support"];
+
+export function isUsernameValid(username, { isAdmin = false } = {}) {
   if (!username || typeof username !== "string") return { valid: false, error: "Benutzername erforderlich." };
   const trimmed = username.trim();
   if (trimmed.length < 3) return { valid: false, error: "Mindestens 3 Zeichen." };
   if (trimmed.length > 20) return { valid: false, error: "Maximal 20 Zeichen." };
   if (!/^[a-zA-Z0-9_äöüÄÖÜß.-]+$/.test(trimmed)) return { valid: false, error: "Nur Buchstaben, Zahlen, _ und - erlaubt." };
   const lower = trimmed.toLowerCase();
+  if (isAdmin && STAFF_NAMES.includes(lower)) return { valid: true, normalized: trimmed };
   for (const word of BLOCKED_WORDS) {
     if (lower.includes(word)) return { valid: false, error: "Dieser Benutzername ist nicht erlaubt." };
   }

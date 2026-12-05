@@ -132,8 +132,6 @@ html:not(.dark) .hover\:bg-\[\#2A2D33\]:hover { background-color: hsl(var(--mute
 .leaflet-control-attribution { background: hsl(var(--background) / 0.7) !important; color: hsl(var(--muted-foreground) / 0.5) !important; font-size: 10px !important; }
 .leaflet-control-attribution a { color: hsl(var(--primary) / 0.6) !important; }
 
-/* Dark filter for ESRI tiles (only in dark mode) */
-.dark .kr-dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.92) saturate(0.7); }
 
 /* Custom map markers */
 .kr-user-dot {
@@ -156,8 +154,9 @@ html:not(.dark) .hover\:bg-\[\#2A2D33\]:hover { background-color: hsl(var(--mute
   0% { transform: scale(0.8); opacity: 0.9; }
   100% { transform: scale(2.2); opacity: 0; }
 }
-.kr-machine-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #0E1013; }
-.kr-dot-active { background: #FF8A00; box-shadow: 0 0 8px rgba(255,138,0,0.5); }
+.kr-machine-dot { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+.dark .kr-machine-dot { border-color: #111317; }
+.kr-dot-active { background: #FF8A00; box-shadow: 0 1px 4px rgba(0,0,0,0.3), 0 0 0 4px rgba(255,138,0,0.18); }
 .kr-dot-empty { background: #FACC15; }
 .kr-dot-defective { background: #EF4444; }
 
@@ -174,23 +173,26 @@ html:not(.dark) .hover\:bg-\[\#2A2D33\]:hover { background-color: hsl(var(--mute
 @keyframes kr-slide-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 .kr-slide-left { animation: kr-slide-left 0.25s ease-out; }
 
-/* Cigarette pack visuals for shop cases */
-.kr-pack {
-  position: relative;
-  width: 84px;
-  height: 116px;
-  border-radius: 10px;
-  overflow: hidden;
-  flex-shrink: 0;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.16);
+/* Pack opening: cigarette paper that unrolls into the title sheet */
+.kr-paper {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(120, 100, 70, 0.07) 23px 24px),
+    linear-gradient(180deg, #FFFDF7 0%, #F6F0E2 100%);
 }
-.kr-pack-top { height: 26px; background: rgba(0,0,0,0.28); border-bottom: 1px solid rgba(255,255,255,0.2); }
-.kr-pack-body { height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px; }
-.kr-pack-emoji { font-size: 24px; line-height: 1; }
-.kr-pack-name { font-size: 10px; font-weight: 700; color: #fff; text-align: center; line-height: 1.15; text-shadow: 0 1px 2px rgba(0,0,0,0.55); }
-.kr-pack-blue { background: linear-gradient(160deg, #1E3A8A 0%, #2563EB 45%, #60A5FA 100%); }
-.kr-pack-purple { background: linear-gradient(160deg, #4C1D95 0%, #7C3AED 45%, #C084FC 100%); }
-.kr-pack-rainbow { background: linear-gradient(160deg, #EF4444 0%, #F59E0B 22%, #FACC15 40%, #22C55E 58%, #3B82F6 78%, #8B5CF6 100%); }
+.kr-cork {
+  background:
+    radial-gradient(circle at 30% 35%, rgba(150, 80, 20, 0.55) 1.2px, transparent 1.6px) 0 0 / 9px 9px,
+    radial-gradient(circle at 70% 70%, rgba(150, 80, 20, 0.45) 1px, transparent 1.4px) 0 0 / 11px 11px,
+    linear-gradient(180deg, #F0A04B 0%, #D9822B 55%, #B9661A 100%);
+  border-left: 2px solid rgba(255, 255, 255, 0.5);
+}
+.kr-ember { background: linear-gradient(90deg, #FF6A00, #7A7A7A 70%); box-shadow: 0 0 12px 3px rgba(255, 106, 0, 0.6); }
+.kr-paper-roll {
+  background: linear-gradient(180deg, #E8E1D2 0%, #FFFFFF 35%, #E2D9C6 70%, #CFC4AD 100%);
+  box-shadow: 0 6px 10px -4px rgba(0, 0, 0, 0.35);
+  border-radius: 13px;
+}
+
 
 /* Text selection and scrollbar utilities */
 .select-text { -webkit-user-select: text; user-select: text; }
