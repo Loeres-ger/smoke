@@ -5,8 +5,7 @@ import { useAuth } from '@/lib/AuthContext';
 import { toast } from '@/components/ui/use-toast';
 import { ArrowLeft, UserPlus, Loader2 } from 'lucide-react';
 import ProfileHeader from '@/components/gamification/ProfileHeader';
-import ProgressBar from '@/components/gamification/ProgressBar';
-import { getProgressPercent, formatNumber } from '@/lib/gamification';
+import { getProgressPercent } from '@/lib/gamification';
 
 export default function PublicProfile() {
   const { userId } = useParams();
@@ -43,15 +42,15 @@ export default function PublicProfile() {
   };
 
   if (loading) {
-    return <div className="min-h-screen bg-[#0E1013] flex items-center justify-center">
-      <div className="w-8 h-8 border-4 border-white/10 border-t-[#FF8A00] rounded-full animate-spin" />
+    return <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="w-8 h-8 border-4 border-border border-t-primary rounded-full animate-spin" />
     </div>;
   }
 
   if (!data) {
-    return <div className="min-h-screen bg-[#0E1013] flex flex-col items-center justify-center p-6">
-      <p className="text-white/60 mb-4">Profil nicht gefunden oder privat.</p>
-      <button onClick={() => navigate(-1)} className="text-[#FF8A00]">Zurück</button>
+    return <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6">
+      <p className="text-muted-foreground mb-4">Profil nicht gefunden oder privat.</p>
+      <button onClick={() => navigate(-1)} className="text-primary">Zurück</button>
     </div>;
   }
 
@@ -60,41 +59,23 @@ export default function PublicProfile() {
   const isSelf = user?.id === userId;
 
   return (
-    <div className="min-h-screen bg-[#0E1013] pt-[calc(env(safe-area-inset-top)_+_1rem)] pb-24">
+    <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)_+_1rem)] pb-24">
       <div className="max-w-lg mx-auto px-4 space-y-4">
         <div className="flex items-center gap-3 mb-2">
-          <button onClick={() => navigate(-1)} className="w-11 h-11 flex items-center justify-center text-white/60 hover:text-white">
+          <button onClick={() => navigate(-1)} className="w-11 h-11 flex items-center justify-center text-muted-foreground hover:text-foreground">
             <ArrowLeft size={22} />
           </button>
-          <h1 className="text-white text-lg font-bold">Profil</h1>
+          <h1 className="text-foreground text-lg font-bold">Profil</h1>
         </div>
 
-        <ProfileHeader profile={profile} rank={profile.rank} />
-
-        <div className="bg-[#1F2228] rounded-xl p-5">
-          <div className="flex justify-between text-sm mb-2">
-            <span className="text-white/80 font-medium">{profile.rank?.name}</span>
-            {profile.nextRank && <span className="text-white/40">{formatNumber(profile.points)} / {formatNumber(profile.nextRank.min_points)}</span>}
-          </div>
-          <ProgressBar percent={progress} />
-        </div>
-
-        {profile.selectedTitle && (
-          <div className="bg-[#1F2228] rounded-xl p-4 flex items-center gap-3">
-            <span className="text-2xl">{profile.selectedTitle.icon || '🚬'}</span>
-            <div>
-              <p className="text-white/40 text-xs">Ausgewählter Titel</p>
-              <p className="text-white font-medium">{profile.selectedTitle.name}</p>
-            </div>
-          </div>
-        )}
+        <ProfileHeader profile={profile} rank={profile.rank} nextRank={profile.nextRank} progress={progress} />
 
         {profile.items?.length > 0 && (
-          <div className="bg-[#1F2228] rounded-xl p-5">
-            <h3 className="text-white font-semibold mb-3">Erworbene Titel</h3>
+          <div className="bg-card rounded-2xl border border-border p-5">
+            <h3 className="text-foreground font-semibold mb-3">Erworbene Titel</h3>
             <div className="flex flex-wrap gap-2">
               {profile.items.map((item) => (
-                <span key={item.id} className="inline-flex items-center gap-1.5 bg-[#0E1013] px-3 py-1.5 rounded-lg text-sm text-white/80">
+                <span key={item.id} className="inline-flex items-center gap-1.5 bg-background px-3 py-1.5 rounded-lg text-sm text-foreground/80">
                   {item.shop_item_icon && <span>{item.shop_item_icon}</span>}
                   {item.shop_item_name}
                 </span>
@@ -107,13 +88,13 @@ export default function PublicProfile() {
           <button
             onClick={handleAddFriend}
             disabled={sending}
-            className="w-full bg-[#FF8A00] text-white py-3 rounded-lg font-medium disabled:opacity-40 flex items-center justify-center gap-2 hover:bg-[#FF9D1A] transition-colors"
+            className="w-full bg-primary text-primary-foreground py-3 rounded-full font-medium disabled:opacity-40 flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
           >
             {sending ? <Loader2 size={18} className="animate-spin" /> : <><UserPlus size={18} /> Freund hinzufügen</>}
           </button>
         )}
         {isFriend && !isSelf && (
-          <div className="w-full bg-white/5 text-white/60 py-3 rounded-lg font-medium text-center text-sm">
+          <div className="w-full bg-muted/60 text-muted-foreground py-3 rounded-lg font-medium text-center text-sm">
             Bereits befreundet
           </div>
         )}

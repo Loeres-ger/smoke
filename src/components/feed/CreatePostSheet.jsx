@@ -111,7 +111,7 @@ export default function CreatePostSheet({ onClose, onPosted }) {
     <div className="fixed inset-0 z-[2000] flex items-end sm:items-center sm:justify-center">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={submitting ? undefined : onClose} />
 
-      <div className="relative w-full sm:max-w-lg bg-card border border-border rounded-t-2xl sm:rounded-2xl flex flex-col max-h-[92vh]">
+      <div className="relative w-full sm:max-w-lg bg-card border border-border rounded-t-3xl sm:rounded-3xl flex flex-col max-h-[92vh] shadow-2xl">
         <div className="flex items-center justify-between px-4 h-14 border-b border-border shrink-0">
           <h2 className="text-sm font-semibold text-foreground">Neuer Beitrag</h2>
           <button
@@ -144,7 +144,7 @@ export default function CreatePostSheet({ onClose, onPosted }) {
               <button
                 onClick={clearMedia}
                 aria-label="Medien entfernen"
-                className="absolute top-2 right-2 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center"
+                className="absolute top-2 right-2 w-9 h-9 rounded-full bg-black/60 text-foreground flex items-center justify-center"
               >
                 <X size={16} />
               </button>
@@ -214,7 +214,7 @@ export default function CreatePostSheet({ onClose, onPosted }) {
           <button
             onClick={handlePublish}
             disabled={submitting}
-            className="w-full h-11 rounded-lg bg-primary text-primary-foreground text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity"
+            className="w-full h-11 rounded-full bg-primary text-primary-foreground text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity"
           >
             {submitting && <Loader2 size={16} className="animate-spin" />}
             {submitting ? 'Wird gepostet...' : 'Teilen'}

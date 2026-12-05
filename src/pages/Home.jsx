@@ -195,7 +195,7 @@ export default function Home() {
   };
 
   return (
-    <div className="fixed inset-0 bg-[#0E1013]">
+    <div className="fixed inset-0 bg-background">
       <MapView
         userLocation={userLocation}
         searchLocation={searchLocation}
@@ -237,7 +237,7 @@ export default function Home() {
       </div>
 
       {/* Floating buttons */}
-      <div className="absolute bottom-20 md:bottom-6 right-4 z-[1000] flex flex-col items-center gap-3">
+      <div className="absolute bottom-[calc(env(safe-area-inset-bottom)_+_6rem)] md:bottom-6 right-4 z-[1000] flex flex-col items-center gap-3">
         {userLocation &&
         <button
           onClick={() => setRecenterKey((k) => k + 1)}

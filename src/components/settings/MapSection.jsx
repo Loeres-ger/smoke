@@ -32,7 +32,7 @@ export default function MapSection({ user }) {
     <div>
       <h2 className="text-foreground text-lg font-semibold mb-4">Karte</h2>
       <p className="text-muted-foreground text-sm mb-4">Wähle, welche Pins auf der Karte angezeigt werden.</p>
-      <div className="bg-card rounded-xl overflow-hidden border border-border">
+      <div className="bg-card rounded-2xl border border-border overflow-hidden border border-border">
         {toggles.map((t, i) => {
           const Icon = t.icon;
           const enabled = prefs[t.key];

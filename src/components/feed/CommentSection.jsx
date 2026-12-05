@@ -52,7 +52,7 @@ export default function CommentSection({ comments = [], onSend }) {
           type="submit"
           disabled={!text.trim() || sending}
           aria-label="Kommentar senden"
-          className="w-11 h-11 flex items-center justify-center rounded-lg bg-primary text-primary-foreground disabled:opacity-40 transition-opacity"
+          className="w-11 h-11 flex items-center justify-center rounded-full bg-primary text-primary-foreground disabled:opacity-40 transition-opacity"
         >
           <Send size={16} />
         </button>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
+import { motion } from 'framer-motion';
 import { Map as MapIcon, Trophy, ShoppingBag, User, Camera } from 'lucide-react';
 
 export default function BottomNav() {
@@ -21,8 +22,8 @@ export default function BottomNav() {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-[999] bg-card/95 backdrop-blur-sm border-t border-border">
-      <div className="flex items-center justify-around h-14 pb-[calc(env(safe-area-inset-bottom))]">
+    <nav className="fixed inset-x-0 bottom-0 z-[999] px-3 pb-[calc(env(safe-area-inset-bottom)_+_0.75rem)] md:hidden">
+      <div className="mx-auto flex h-16 max-w-md items-center rounded-full border border-border bg-background/90 px-1.5 shadow-xl shadow-black/10 backdrop-blur-md">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           return (
@@ -31,13 +32,24 @@ export default function BottomNav() {
               to={tab.to}
               end={tab.end}
               className={({ isActive }) =>
-                `flex flex-col items-center justify-center gap-0.5 flex-1 h-14 min-w-[44px] transition-colors ${
-                  isActive ? 'text-primary' : 'text-muted-foreground'
+                `relative flex h-[52px] min-w-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full transition-colors ${
+                  isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
                 }`
               }
             >
-              <Icon size={20} />
-              <span className="text-[10px] font-medium">{tab.label}</span>
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-full bg-primary/15"
+                      transition={{ type: 'spring', stiffness: 500, damping: 38 }}
+                    />
+                  )}
+                  <Icon size={20} strokeWidth={isActive ? 2.4 : 2} className="relative" />
+                  <span className="relative text-[10px] font-semibold">{tab.label}</span>
+                </>
+              )}
             </NavLink>
           );
         })}

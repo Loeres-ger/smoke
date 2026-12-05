@@ -38,7 +38,7 @@ export default function AdminLayout() {
   const handleLogout = () => logout();
 
   return (
-    <div className="min-h-screen bg-[#0E1013] flex">
+    <div className="min-h-screen bg-background flex">
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
@@ -49,23 +49,23 @@ export default function AdminLayout() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed md:static z-50 w-64 h-screen bg-[#14171B] border-r border-white/5 flex flex-col transition-transform duration-200 ${
+        className={`fixed md:static z-50 w-64 h-screen bg-muted border-r border-border/60 flex flex-col transition-transform duration-200 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
-        <div className="flex items-center justify-between px-5 h-16 border-b border-white/5">
+        <div className="flex items-center justify-between px-5 h-16 border-b border-border/60">
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[#FF8A00]/15 flex items-center justify-center">
-              <ShieldCheck size={18} className="text-[#FF8A00]" />
+            <div className="w-8 h-8 rounded-lg bg-primary/15 flex items-center justify-center">
+              <ShieldCheck size={18} className="text-primary" />
             </div>
             <div>
-              <p className="text-white text-sm font-semibold leading-tight">KippenRadar</p>
-              <p className="text-white/40 text-[11px] leading-tight">Admin</p>
+              <p className="text-foreground text-sm font-semibold leading-tight">KippenRadar</p>
+              <p className="text-muted-foreground text-[11px] leading-tight">Admin</p>
             </div>
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="md:hidden text-white/40 hover:text-white"
+            className="md:hidden text-muted-foreground hover:text-foreground"
           >
             <X size={20} />
           </button>
@@ -84,8 +84,8 @@ export default function AdminLayout() {
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
                       isActive
-                        ? 'bg-[#FF8A00]/15 text-[#FF8A00]'
-                        : 'text-white/55 hover:text-white hover:bg-white/5'
+                        ? 'bg-primary/15 text-primary'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
                     }`
                   }
                 >
@@ -97,7 +97,7 @@ export default function AdminLayout() {
             return (
               <div
                 key={item.label}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-white/25 cursor-not-allowed select-none"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-muted-foreground/70 cursor-not-allowed select-none"
                 title="In einer späteren Phase verfügbar"
               >
                 <Icon size={18} />
@@ -107,19 +107,19 @@ export default function AdminLayout() {
           })}
         </nav>
 
-        <div className="px-3 py-4 border-t border-white/5">
+        <div className="px-3 py-4 border-t border-border/60">
           <div className="flex items-center gap-3 px-3 py-2 mb-2">
-            <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white/70 text-xs font-medium">
+            <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground/70 text-xs font-medium">
               {(user?.full_name || user?.email || 'A')[0].toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="text-white text-xs font-medium truncate">{user?.full_name || 'Admin'}</p>
-              <p className="text-white/40 text-[11px] truncate">{user?.email}</p>
+              <p className="text-foreground text-xs font-medium truncate">{user?.full_name || 'Admin'}</p>
+              <p className="text-muted-foreground text-[11px] truncate">{user?.email}</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-white/55 hover:text-white hover:bg-white/5 transition-colors"
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
           >
             <LogOut size={18} /> Abmelden
           </button>
@@ -131,11 +131,11 @@ export default function AdminLayout() {
         <header className="md:hidden flex items-center justify-between h-[calc(3.5rem_+_env(safe-area-inset-top))] px-4 border-b border-border bg-muted pt-[env(safe-area-inset-top)]">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="text-white/70 hover:text-white"
+            className="text-foreground/70 hover:text-foreground"
           >
             <Menu size={22} />
           </button>
-          <span className="text-white text-sm font-semibold">Admin</span>
+          <span className="text-foreground text-sm font-semibold">Admin</span>
           <div className="w-6" />
         </header>
 

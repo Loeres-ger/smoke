@@ -63,25 +63,25 @@ export default function MenuDrawer() {
       {open && (
         <div className="fixed inset-0 z-[2000]">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <div className="absolute top-0 left-0 bottom-0 w-72 max-w-[85vw] bg-[#1F2228] kr-slide-left flex flex-col">
-            <div className="p-4 border-b border-white/10 flex items-center justify-between">
-              <h2 className="text-white font-semibold">Menü</h2>
-              <button onClick={() => setOpen(false)} className="text-white/50 hover:text-white w-11 h-11 flex items-center justify-center -mr-2">
+          <div className="absolute top-0 left-0 bottom-0 w-72 max-w-[85vw] bg-card kr-slide-left flex flex-col">
+            <div className="p-4 border-b border-border flex items-center justify-between">
+              <h2 className="text-foreground font-semibold">Menü</h2>
+              <button onClick={() => setOpen(false)} className="text-muted-foreground hover:text-foreground w-11 h-11 flex items-center justify-center -mr-2">
                 <X size={20} />
               </button>
             </div>
 
             {user ? (
-              <div className="p-4 border-b border-white/10">
+              <div className="p-4 border-b border-border">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#FF8A00]/20 flex items-center justify-center shrink-0">
-                    <UserIcon size={18} className="text-[#FF8A00]" />
+                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                    <UserIcon size={18} className="text-primary" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-white text-sm font-medium truncate">{user.full_name || user.email}</p>
-                    {user.full_name && <p className="text-white/40 text-xs truncate">{user.email}</p>}
+                    <p className="text-foreground text-sm font-medium truncate">{user.full_name || user.email}</p>
+                    {user.full_name && <p className="text-muted-foreground text-xs truncate">{user.email}</p>}
                     {isAdmin && (
-                      <span className="inline-block mt-1 text-[10px] uppercase tracking-wide text-[#FF8A00] font-semibold">
+                      <span className="inline-block mt-1 text-[10px] uppercase tracking-wide text-primary font-semibold">
                         Admin
                       </span>
                     )}
@@ -89,10 +89,10 @@ export default function MenuDrawer() {
                 </div>
               </div>
             ) : (
-              <div className="p-4 border-b border-white/10">
+              <div className="p-4 border-b border-border">
                 <button
                   onClick={() => navigate('/login')}
-                  className="w-full py-2.5 rounded-lg bg-[#FF8A00] text-white text-sm font-medium hover:bg-[#FF9D1A] transition-colors"
+                  className="w-full py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
                 >
                   Anmelden
                 </button>
@@ -103,60 +103,60 @@ export default function MenuDrawer() {
               {isAdmin && (
                 <button
                   onClick={handleAdmin}
-                  className="w-full flex items-center gap-3 px-3 py-3 text-white/80 hover:bg-white/5 rounded-lg transition-colors text-sm"
+                  className="w-full flex items-center gap-3 px-3 py-3 text-foreground/80 hover:bg-muted/60 rounded-lg transition-colors text-sm"
                 >
-                  <Shield size={18} className="text-[#FF8A00]" />
+                  <Shield size={18} className="text-primary" />
                   Admin-Bereich
                 </button>
               )}
               {user && (
                 <>
-                  <button onClick={() => { setOpen(false); navigate('/profile'); }} className="w-full flex items-center gap-3 px-3 py-3 text-white/80 hover:bg-white/5 rounded-lg transition-colors text-sm">
-                    <UserIcon size={18} className="text-white/50" />
+                  <button onClick={() => { setOpen(false); navigate('/profile'); }} className="w-full flex items-center gap-3 px-3 py-3 text-foreground/80 hover:bg-muted/60 rounded-lg transition-colors text-sm">
+                    <UserIcon size={18} className="text-muted-foreground" />
                     Profil
                   </button>
-                  <button onClick={() => { setOpen(false); navigate('/feed'); }} className="w-full flex items-center gap-3 px-3 py-3 text-white/80 hover:bg-white/5 rounded-lg transition-colors text-sm">
-                    <Camera size={18} className="text-white/50" />
+                  <button onClick={() => { setOpen(false); navigate('/feed'); }} className="w-full flex items-center gap-3 px-3 py-3 text-foreground/80 hover:bg-muted/60 rounded-lg transition-colors text-sm">
+                    <Camera size={18} className="text-muted-foreground" />
                     Feed
                   </button>
-                  <button onClick={() => { setOpen(false); navigate('/friends'); }} className="w-full flex items-center gap-3 px-3 py-3 text-white/80 hover:bg-white/5 rounded-lg transition-colors text-sm">
-                    <Users size={18} className="text-white/50" />
+                  <button onClick={() => { setOpen(false); navigate('/friends'); }} className="w-full flex items-center gap-3 px-3 py-3 text-foreground/80 hover:bg-muted/60 rounded-lg transition-colors text-sm">
+                    <Users size={18} className="text-muted-foreground" />
                     Freunde
                   </button>
-                  <button onClick={() => { setOpen(false); navigate('/leaderboard'); }} className="w-full flex items-center gap-3 px-3 py-3 text-white/80 hover:bg-white/5 rounded-lg transition-colors text-sm">
-                    <Trophy size={18} className="text-white/50" />
+                  <button onClick={() => { setOpen(false); navigate('/leaderboard'); }} className="w-full flex items-center gap-3 px-3 py-3 text-foreground/80 hover:bg-muted/60 rounded-lg transition-colors text-sm">
+                    <Trophy size={18} className="text-muted-foreground" />
                     Ranking
                   </button>
-                  <button onClick={() => { setOpen(false); navigate('/shop'); }} className="w-full flex items-center gap-3 px-3 py-3 text-white/80 hover:bg-white/5 rounded-lg transition-colors text-sm">
-                    <ShoppingBag size={18} className="text-white/50" />
+                  <button onClick={() => { setOpen(false); navigate('/shop'); }} className="w-full flex items-center gap-3 px-3 py-3 text-foreground/80 hover:bg-muted/60 rounded-lg transition-colors text-sm">
+                    <ShoppingBag size={18} className="text-muted-foreground" />
                     Shop
                   </button>
-                  <button onClick={() => { setOpen(false); navigate('/inventory'); }} className="w-full flex items-center gap-3 px-3 py-3 text-white/80 hover:bg-white/5 rounded-lg transition-colors text-sm">
-                    <Package size={18} className="text-white/50" />
+                  <button onClick={() => { setOpen(false); navigate('/inventory'); }} className="w-full flex items-center gap-3 px-3 py-3 text-foreground/80 hover:bg-muted/60 rounded-lg transition-colors text-sm">
+                    <Package size={18} className="text-muted-foreground" />
                     Inventar
                   </button>
                 </>
               )}
               <button
                 onClick={handleSettings}
-                className="w-full flex items-center gap-3 px-3 py-3 text-white/80 hover:bg-white/5 rounded-lg transition-colors text-sm"
+                className="w-full flex items-center gap-3 px-3 py-3 text-foreground/80 hover:bg-muted/60 rounded-lg transition-colors text-sm"
               >
-                <Settings size={18} className="text-white/50" />
+                <Settings size={18} className="text-muted-foreground" />
                 Einstellungen
               </button>
               {user && (
                 <button
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-3 px-3 py-3 text-white/80 hover:bg-white/5 rounded-lg transition-colors text-sm"
+                  className="w-full flex items-center gap-3 px-3 py-3 text-foreground/80 hover:bg-muted/60 rounded-lg transition-colors text-sm"
                 >
-                  <LogOut size={18} className="text-white/50" />
+                  <LogOut size={18} className="text-muted-foreground" />
                   Abmelden
                 </button>
               )}
               {user && (
                 <button
                   onClick={() => setShowDeleteConfirm(true)}
-                  className="w-full flex items-center gap-3 px-3 py-3 text-red-400/80 hover:bg-red-500/10 rounded-lg transition-colors text-sm"
+                  className="w-full flex items-center gap-3 px-3 py-3 text-red-600 dark:text-red-400/80 hover:bg-red-500/10 rounded-lg transition-colors text-sm"
                 >
                   <Trash2 size={18} />
                   Konto löschen
@@ -170,26 +170,26 @@ export default function MenuDrawer() {
       {showDeleteConfirm && (
         <div className="fixed inset-0 z-[3000] flex items-center justify-center p-6">
           <div className="absolute inset-0 bg-black/70" onClick={() => setShowDeleteConfirm(false)} />
-          <div className="relative bg-[#1F2228] rounded-xl p-6 max-w-sm w-full">
+          <div className="relative bg-card rounded-2xl border border-border p-6 max-w-sm w-full">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center shrink-0">
-                <AlertTriangle size={20} className="text-red-400" />
+                <AlertTriangle size={20} className="text-red-600 dark:text-red-400" />
               </div>
-              <h3 className="text-white font-semibold">Konto löschen?</h3>
+              <h3 className="text-foreground font-semibold">Konto löschen?</h3>
             </div>
-            <p className="text-white/60 text-sm mb-6">
+            <p className="text-muted-foreground text-sm mb-6">
               Diese Aktion kann nicht rückgängig gemacht werden. Bitte wenden Sie sich an den Support, um Ihr Konto dauerhaft zu löschen.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setShowDeleteConfirm(false)}
-                className="flex-1 py-2.5 rounded-lg bg-white/5 text-white/80 text-sm hover:bg-white/10 transition-colors"
+                className="flex-1 py-2.5 rounded-lg bg-muted/60 text-foreground/80 text-sm hover:bg-muted transition-colors"
               >
                 Abbrechen
               </button>
               <button
                 onClick={handleDeleteConfirm}
-                className="flex-1 py-2.5 rounded-lg bg-red-500/20 text-red-400 text-sm hover:bg-red-500/30 transition-colors"
+                className="flex-1 py-2.5 rounded-lg bg-red-500/20 text-red-600 dark:text-red-400 text-sm hover:bg-red-500/30 transition-colors"
               >
                 Verstanden
               </button>

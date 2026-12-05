@@ -35,38 +35,38 @@ export default function AdminGamificationUsers() {
 
   return (
     <div className="p-6">
-      <h1 className="text-white text-xl font-bold mb-6">Nutzer</h1>
+      <h1 className="text-foreground text-xl font-bold mb-6">Nutzer</h1>
 
-      <div className="flex items-center bg-[#14171B] rounded-lg px-3 h-11 mb-4 max-w-md">
-        <Search size={18} className="text-white/40" />
+      <div className="flex items-center bg-muted rounded-lg px-3 h-11 mb-4 max-w-md">
+        <Search size={18} className="text-muted-foreground" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Benutzername suchen..."
-          className="flex-1 bg-transparent text-white text-sm px-2 focus:outline-none"
+          className="flex-1 bg-transparent text-foreground text-sm px-2 focus:outline-none"
         />
       </div>
 
       {loading ? (
         <div className="flex justify-center py-12">
-          <div className="w-8 h-8 border-4 border-white/10 border-t-[#FF8A00] rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-primary rounded-full animate-spin" />
         </div>
       ) : (
         <div className="space-y-2">
           {filtered.map((p) => (
             <button key={p.id} onClick={() => setSelected(p)}
-              className="w-full bg-[#14171B] rounded-lg p-3 flex items-center gap-3 hover:bg-[#1F2228] transition-colors text-left">
-              <div className="w-10 h-10 rounded-full bg-[#FF8A00]/20 flex items-center justify-center text-[#FF8A00] font-bold shrink-0">
+              className="w-full bg-muted rounded-lg p-3 flex items-center gap-3 hover:bg-card transition-colors text-left">
+              <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold shrink-0">
                 {p.username?.[0]?.toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-white text-sm font-medium truncate">{p.username}</p>
-                <p className="text-white/40 text-xs">{p.points} Punkte · {p.coins} Stummel</p>
+                <p className="text-foreground text-sm font-medium truncate">{p.username}</p>
+                <p className="text-muted-foreground text-xs">{p.points} Punkte · {p.coins} Stummel</p>
               </div>
               {userMap.get(p.created_by_id)?.role === 'admin' && (
-                <span className="text-[10px] uppercase tracking-wide text-[#FF8A00] font-semibold shrink-0">Admin</span>
+                <span className="text-[10px] uppercase tracking-wide text-primary font-semibold shrink-0">Admin</span>
               )}
-              {p.city && <span className="text-white/30 text-xs">{p.city}</span>}
+              {p.city && <span className="text-muted-foreground/70 text-xs">{p.city}</span>}
             </button>
           ))}
         </div>
@@ -127,21 +127,21 @@ function AdjustModal({ profile, targetUser, isSelf, onClose, onUpdated }) {
   return (
     <div className="fixed inset-0 z-[2000] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative bg-[#1F2228] rounded-xl p-6 max-w-md w-full">
+      <div className="relative bg-card rounded-2xl border border-border p-6 max-w-md w-full">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-white font-bold">{profile.username}</h2>
-          <button onClick={onClose} className="w-11 h-11 flex items-center justify-center text-white/40 hover:text-white -mr-2">
+          <h2 className="text-foreground font-bold">{profile.username}</h2>
+          <button onClick={onClose} className="w-11 h-11 flex items-center justify-center text-muted-foreground hover:text-foreground -mr-2">
             <X size={20} />
           </button>
         </div>
         <div className="grid grid-cols-2 gap-3 mb-4">
-          <div className="bg-[#0E1013] rounded-lg p-3 text-center">
-            <p className="text-[#FF8A00] text-xl font-bold">{profile.points}</p>
-            <p className="text-white/40 text-xs">Punkte</p>
+          <div className="bg-background rounded-lg p-3 text-center">
+            <p className="text-primary text-xl font-bold">{profile.points}</p>
+            <p className="text-muted-foreground text-xs">Punkte</p>
           </div>
-          <div className="bg-[#0E1013] rounded-lg p-3 text-center">
-            <p className="text-[#FF8A00] text-xl font-bold">{profile.coins}</p>
-            <p className="text-white/40 text-xs">Kippenstummel</p>
+          <div className="bg-background rounded-lg p-3 text-center">
+            <p className="text-primary text-xl font-bold">{profile.coins}</p>
+            <p className="text-muted-foreground text-xs">Kippenstummel</p>
           </div>
         </div>
         {targetUser && (
@@ -151,41 +151,41 @@ function AdjustModal({ profile, targetUser, isSelf, onClose, onUpdated }) {
               disabled={isSelf || savingRole}
               className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium transition-colors disabled:opacity-40 ${
                 role === 'admin'
-                  ? 'bg-[#FF8A00]/15 text-[#FF8A00] border border-[#FF8A00]'
-                  : 'bg-white/5 text-white/70 hover:bg-white/10'
+                  ? 'bg-primary/15 text-primary border border-primary'
+                  : 'bg-muted/60 text-foreground/70 hover:bg-muted'
               }`}
             >
               <Shield size={16} />
               {savingRole ? 'Wird gespeichert...' : role === 'admin' ? 'Adminrechte entziehen' : 'Zum Admin machen'}
             </button>
-            {isSelf && <p className="text-white/25 text-xs mt-1.5">Du kannst deine eigenen Rechte nicht ändern.</p>}
+            {isSelf && <p className="text-muted-foreground/70 text-xs mt-1.5">Du kannst deine eigenen Rechte nicht ändern.</p>}
           </div>
         )}
         <div className="space-y-3">
           <div>
-            <label className="text-white/40 text-sm mb-1 block">Punkte ändern (+/-)</label>
+            <label className="text-muted-foreground text-sm mb-1 block">Punkte ändern (+/-)</label>
             <input type="number" value={pointsDelta} onChange={(e) => setPointsDelta(e.target.value)}
-              className="w-full bg-[#0E1013] text-white px-3 py-2.5 rounded-lg border border-white/10" />
+              className="w-full bg-background text-foreground px-3 py-2.5 rounded-lg border border-border" />
           </div>
           <div>
-            <label className="text-white/40 text-sm mb-1 block">Kontostand (Kippenstummel)</label>
+            <label className="text-muted-foreground text-sm mb-1 block">Kontostand (Kippenstummel)</label>
             <div className="flex items-center gap-2">
               <input type="number" value={coinsValue} onChange={(e) => setCoinsValue(e.target.value)}
-                className="w-full bg-[#0E1013] text-white px-3 py-2.5 rounded-lg border border-white/10" />
+                className="w-full bg-background text-foreground px-3 py-2.5 rounded-lg border border-border" />
               {coinsDelta !== 0 && (
-                <span className={`text-sm font-semibold shrink-0 ${coinsDelta > 0 ? 'text-green-400' : 'text-red-400'}`}>
+                <span className={`text-sm font-semibold shrink-0 ${coinsDelta > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
                   {coinsDelta > 0 ? '+' : ''}{coinsDelta}
                 </span>
               )}
             </div>
           </div>
           <div>
-            <label className="text-white/40 text-sm mb-1 block">Grund</label>
+            <label className="text-muted-foreground text-sm mb-1 block">Grund</label>
             <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Begründung"
-              className="w-full bg-[#0E1013] text-white px-3 py-2.5 rounded-lg border border-white/10" />
+              className="w-full bg-background text-foreground px-3 py-2.5 rounded-lg border border-border" />
           </div>
           <button onClick={handleSave} disabled={saving}
-            className="w-full bg-[#FF8A00] text-white py-2.5 rounded-lg font-medium disabled:opacity-40 hover:bg-[#FF9D1A]">
+            className="w-full bg-primary text-primary-foreground py-2.5 rounded-full font-medium disabled:opacity-40 hover:bg-primary/90">
             {saving ? 'Wird gespeichert...' : 'Speichern'}
           </button>
         </div>

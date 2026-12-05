@@ -12,6 +12,7 @@ export default async function(req) {
     const query = `[out:json][timeout:40];(node["amenity"="vending_machine"]["vending"~"cigarettes|tobacco"](around:${r},${latitude},${longitude});node["vending"~"cigarettes|tobacco"](around:${r},${latitude},${longitude});node["amenity"="vending_machine"]["vending:cigarettes"="yes"](around:${r},${latitude},${longitude});node["amenity"="vending_machine"]["vending:tobacco"="yes"](around:${r},${latitude},${longitude}););out body;`;
 
     const endpoints = [
+      'https://overpass.private.coffee/api/interpreter',
       'https://overpass-api.de/api/interpreter',
       'https://overpass.kumi.systems/api/interpreter',
       'https://maps.mail.ru/osm/tools/overpass/api/interpreter',

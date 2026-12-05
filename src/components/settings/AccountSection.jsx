@@ -66,7 +66,7 @@ export default function AccountSection({ user }) {
   return (
     <div>
       <h2 className="text-foreground text-lg font-semibold mb-4">Account</h2>
-      <div className="bg-card rounded-xl overflow-hidden border border-border">
+      <div className="bg-card rounded-2xl border border-border overflow-hidden border border-border">
         {/* Current email */}
         <div className="px-4 py-3 flex items-center gap-3">
           <Mail size={18} className="text-muted-foreground shrink-0" />
@@ -101,7 +101,7 @@ export default function AccountSection({ user }) {
                 <button
                   onClick={handleChangeEmail}
                   disabled={emailLoading || !newEmail || !currentPassword}
-                  className="flex-1 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-40 flex items-center justify-center gap-2"
+                  className="flex-1 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-40 flex items-center justify-center gap-2"
                 >
                   {emailLoading && <Loader2 size={14} className="animate-spin" />}
                   Speichern
@@ -139,7 +139,7 @@ export default function AccountSection({ user }) {
       {showDeleteConfirm && (
         <div className="fixed inset-0 z-[3000] flex items-center justify-center p-6">
           <div className="absolute inset-0 bg-black/70" onClick={() => !deleteLoading && setShowDeleteConfirm(false)} />
-          <div className="relative bg-card rounded-xl p-6 max-w-sm w-full border border-border">
+          <div className="relative bg-card rounded-2xl border border-border p-6 max-w-sm w-full border border-border">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center shrink-0">
                 <AlertTriangle size={20} className="text-destructive" />

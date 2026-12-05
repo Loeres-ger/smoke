@@ -14,10 +14,10 @@ export default function ShopDetails({ shop, isAuthed, onClose, onReport, onLogin
   };
 
   const statusInfo = {
-    open: { text: 'Geöffnet', cls: 'bg-blue-500/15 text-blue-400' },
-    closing_soon: { text: 'Schließt bald', cls: 'bg-yellow-500/15 text-yellow-400' },
-    closed: { text: 'Geschlossen', cls: 'bg-red-500/15 text-red-400' },
-    unknown: { text: 'Öffnungszeiten unbekannt', cls: 'bg-white/10 text-white/50' },
+    open: { text: 'Geöffnet', cls: 'bg-blue-500/15 text-blue-600 dark:text-blue-400' },
+    closing_soon: { text: 'Schließt bald', cls: 'bg-yellow-500/15 text-yellow-600 dark:text-yellow-400' },
+    closed: { text: 'Geschlossen', cls: 'bg-red-500/15 text-red-600 dark:text-red-400' },
+    unknown: { text: 'Öffnungszeiten unbekannt', cls: 'bg-muted text-muted-foreground' },
   };
   const status = statusInfo[shop.status] || statusInfo.unknown;
   const statusText = !shop.next_change ? status.text
@@ -26,18 +26,18 @@ export default function ShopDetails({ shop, isAuthed, onClose, onReport, onLogin
     : `${status.text} · bis ${shop.next_change}`;
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 z-[1001] bg-[#1F2228] rounded-t-2xl p-5 pb-[calc(env(safe-area-inset-bottom)_+_1.5rem)] kr-slide-up">
-      <div className="w-10 h-1 bg-white/15 rounded-full mx-auto mb-4" />
+    <div className="absolute inset-x-0 bottom-0 z-[1001] mx-auto max-w-lg rounded-t-3xl border border-b-0 border-border bg-card p-5 pb-[calc(env(safe-area-inset-bottom)_+_1.5rem)] shadow-2xl kr-slide-up">
+      <div className="w-10 h-1 bg-muted rounded-full mx-auto mb-4" />
 
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-start gap-2">
-          <Store size={18} className="text-blue-400 mt-0.5 shrink-0" />
+          <Store size={18} className="text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
           <div>
-            <h2 className="text-white text-lg font-semibold leading-tight">{shop.name}</h2>
-            <p className="text-white/40 text-sm">{shop.type_label}</p>
+            <h2 className="text-foreground text-lg font-semibold leading-tight">{shop.name}</h2>
+            <p className="text-muted-foreground text-sm">{shop.type_label}</p>
           </div>
         </div>
-        <button onClick={onClose} className="text-white/40 hover:text-white w-11 h-11 flex items-center justify-center -mr-2">
+        <button onClick={onClose} className="text-muted-foreground hover:text-foreground w-11 h-11 flex items-center justify-center -mr-2">
           <X size={20} />
         </button>
       </div>
@@ -49,9 +49,9 @@ export default function ShopDetails({ shop, isAuthed, onClose, onReport, onLogin
       </div>
 
       {shop.opening_hours && (
-        <div className="flex items-start gap-2 mb-5 bg-white/5 rounded-lg p-3">
-          <Clock size={16} className="text-white/40 mt-0.5 shrink-0" />
-          <p className="text-white/60 text-sm whitespace-pre-line">
+        <div className="flex items-start gap-2 mb-5 bg-muted/60 rounded-lg p-3">
+          <Clock size={16} className="text-muted-foreground mt-0.5 shrink-0" />
+          <p className="text-muted-foreground text-sm whitespace-pre-line">
             {shop.opening_hours.split(';').map(r => r.trim()).join('\n')}
           </p>
         </div>
@@ -59,19 +59,19 @@ export default function ShopDetails({ shop, isAuthed, onClose, onReport, onLogin
 
       <button
         onClick={openRoute}
-        className="w-full bg-[#FF8A00] text-white py-3 rounded-lg font-medium flex items-center justify-center gap-2 mb-3 hover:bg-[#FF9D1A] transition-colors"
+        className="w-full bg-primary text-primary-foreground py-3 rounded-full font-medium flex items-center justify-center gap-2 mb-3 hover:bg-primary/90 transition-colors"
       >
         <Navigation size={18} /> Route öffnen
       </button>
 
-      <p className="text-white/40 text-xs mb-2">Problem melden:</p>
+      <p className="text-muted-foreground text-xs mb-2">Problem melden:</p>
       <div className="flex gap-2">
         {reportTypes.map(({ type, label, icon: Icon }) => (
           <button
             key={type}
             onClick={() => (isAuthed ? onReport(shop, type) : onLoginRequired())}
             className={`flex-1 py-2.5 rounded-lg text-xs flex flex-col items-center gap-1 transition-colors ${
-              isAuthed ? 'bg-white/5 text-white/70 hover:bg-white/10' : 'bg-white/5 text-white/30'
+              isAuthed ? 'bg-muted/60 text-foreground/70 hover:bg-muted' : 'bg-muted/60 text-muted-foreground/70'
             }`}
           >
             {isAuthed ? <Icon size={16} /> : <Lock size={14} />}
@@ -80,8 +80,8 @@ export default function ShopDetails({ shop, isAuthed, onClose, onReport, onLogin
         ))}
       </div>
       {!isAuthed && (
-        <p className="text-white/30 text-xs text-center mt-2.5">
-          <button onClick={onLoginRequired} className="text-[#FF8A00] hover:underline">
+        <p className="text-muted-foreground/70 text-xs text-center mt-2.5">
+          <button onClick={onLoginRequired} className="text-primary hover:underline">
             Anmelden zum Melden
           </button>
         </p>

@@ -100,7 +100,7 @@ export default function Feed() {
             <p className="text-sm text-muted-foreground mb-4">Bitte anmelden, um den Feed zu sehen.</p>
             <button
               onClick={() => navigate('/login')}
-              className="h-11 px-6 rounded-lg bg-primary text-primary-foreground text-sm font-medium"
+              className="h-11 px-6 rounded-full bg-primary text-primary-foreground text-sm font-medium"
             >
               Anmelden
             </button>
@@ -120,7 +120,7 @@ export default function Feed() {
             </p>
             <button
               onClick={() => setComposerOpen(true)}
-              className="h-11 px-6 rounded-lg bg-primary text-primary-foreground text-sm font-medium"
+              className="h-11 px-6 rounded-full bg-primary text-primary-foreground text-sm font-medium"
             >
               Beitrag erstellen
             </button>

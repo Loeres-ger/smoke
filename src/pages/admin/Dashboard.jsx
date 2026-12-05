@@ -13,14 +13,14 @@ import {
 
 function StatCard({ icon: Icon, label, value, accent }) {
   return (
-    <div className="bg-[#14171B] border border-white/5 rounded-xl p-5">
+    <div className="bg-muted border border-border/60 rounded-xl p-5">
       <div className="flex items-center justify-between mb-3">
-        <span className="text-white/45 text-sm">{label}</span>
+        <span className="text-muted-foreground text-sm">{label}</span>
         <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${accent}`}>
           <Icon size={18} />
         </div>
       </div>
-      <p className="text-white text-3xl font-semibold">{value}</p>
+      <p className="text-foreground text-3xl font-semibold">{value}</p>
     </div>
   );
 }
@@ -68,14 +68,14 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-full p-10">
-        <Loader2 className="w-8 h-8 text-[#FF8A00] animate-spin" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
 
   if (!stats) {
     return (
-      <div className="p-6 text-white/50">
+      <div className="p-6 text-muted-foreground">
         Kennzahlen konnten nicht geladen werden.
       </div>
     );
@@ -84,23 +84,23 @@ export default function Dashboard() {
   return (
     <div className="p-6 max-w-7xl">
       <div className="mb-6">
-        <h1 className="text-white text-2xl font-semibold">Dashboard</h1>
-        <p className="text-white/40 text-sm mt-1">Übersicht über Automaten und Nutzer</p>
+        <h1 className="text-foreground text-2xl font-semibold">Dashboard</h1>
+        <p className="text-muted-foreground text-sm mt-1">Übersicht über Automaten und Nutzer</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <StatCard icon={Cigarette} label="Automaten gesamt" value={stats.total} accent="bg-[#FF8A00]/15 text-[#FF8A00]" />
-        <StatCard icon={CheckCircle2} label="Aktiv" value={stats.active} accent="bg-[#FF8A00]/15 text-[#FF8A00]" />
-        <StatCard icon={HelpCircle} label="Zu überprüfen" value={stats.needsReview} accent="bg-yellow-500/15 text-yellow-400" />
-        <StatCard icon={XCircle} label="Deaktiviert" value={stats.disabled} accent="bg-red-500/15 text-red-400" />
-        <StatCard icon={Clock} label="Neu (7 Tage)" value={stats.newThisWeek} accent="bg-blue-500/15 text-blue-400" />
-        <StatCard icon={Users} label="Registrierte Nutzer" value={stats.users} accent="bg-white/10 text-white/70" />
-        <StatCard icon={Flag} label="Offene Meldungen" value={stats.openReports} accent="bg-white/10 text-white/40" />
-        <StatCard icon={Flag} label="Meldungen (24h)" value={stats.reports24h} accent="bg-white/10 text-white/40" />
-        <StatCard icon={Flag} label="Meldungen (7 Tage)" value={stats.reports7d} accent="bg-white/10 text-white/40" />
+        <StatCard icon={Cigarette} label="Automaten gesamt" value={stats.total} accent="bg-primary/15 text-primary" />
+        <StatCard icon={CheckCircle2} label="Aktiv" value={stats.active} accent="bg-primary/15 text-primary" />
+        <StatCard icon={HelpCircle} label="Zu überprüfen" value={stats.needsReview} accent="bg-yellow-500/15 text-yellow-600 dark:text-yellow-400" />
+        <StatCard icon={XCircle} label="Deaktiviert" value={stats.disabled} accent="bg-red-500/15 text-red-600 dark:text-red-400" />
+        <StatCard icon={Clock} label="Neu (7 Tage)" value={stats.newThisWeek} accent="bg-blue-500/15 text-blue-600 dark:text-blue-400" />
+        <StatCard icon={Users} label="Registrierte Nutzer" value={stats.users} accent="bg-muted text-foreground/70" />
+        <StatCard icon={Flag} label="Offene Meldungen" value={stats.openReports} accent="bg-muted text-muted-foreground" />
+        <StatCard icon={Flag} label="Meldungen (24h)" value={stats.reports24h} accent="bg-muted text-muted-foreground" />
+        <StatCard icon={Flag} label="Meldungen (7 Tage)" value={stats.reports7d} accent="bg-muted text-muted-foreground" />
       </div>
 
-      <p className="text-white/30 text-xs mt-6">
+      <p className="text-muted-foreground/70 text-xs mt-6">
         Meldungs-Kennzahlen werden mit der Meldungs-Funktion in einer späteren Phase verfügbar.
       </p>
     </div>

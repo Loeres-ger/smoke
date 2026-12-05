@@ -22,9 +22,9 @@ export default function UsernameSetup({ onSuccess }) {
 
   return (
     <div className="px-4">
-      <div className="bg-[#1F2228] rounded-xl p-6 max-w-md mx-auto">
-        <h2 className="text-white text-lg font-bold mb-2">Willkommen!</h2>
-        <p className="text-white/60 text-sm mb-4 select-text">
+      <div className="bg-card rounded-2xl border border-border p-6 max-w-md mx-auto">
+        <h2 className="text-foreground text-lg font-bold mb-2">Willkommen!</h2>
+        <p className="text-muted-foreground text-sm mb-4 select-text">
           Wähle einen Benutzernamen, um deine Reise zu beginnen. Er ist öffentlich sichtbar.
         </p>
         <input
@@ -32,13 +32,13 @@ export default function UsernameSetup({ onSuccess }) {
           onChange={(e) => setUsername(e.target.value)}
           placeholder="Benutzername"
           maxLength={20}
-          className="w-full bg-[#0E1013] text-white px-4 py-3 rounded-lg mb-3 focus:outline-none border border-white/10"
+          className="w-full bg-background text-foreground px-4 py-3 rounded-lg mb-3 focus:outline-none border border-border"
         />
-        {error && <p className="text-red-400 text-sm mb-3 select-text">{error}</p>}
+        {error && <p className="text-red-600 dark:text-red-400 text-sm mb-3 select-text">{error}</p>}
         <button
           onClick={handleSubmit}
           disabled={loading || username.trim().length < 3}
-          className="w-full bg-[#FF8A00] text-white py-3 rounded-lg font-medium disabled:opacity-40 flex items-center justify-center gap-2 hover:bg-[#FF9D1A] transition-colors"
+          className="w-full bg-primary text-primary-foreground py-3 rounded-full font-medium disabled:opacity-40 flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
         >
           {loading && <Loader2 size={18} className="animate-spin" />}
           Bestätigen

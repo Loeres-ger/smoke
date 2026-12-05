@@ -98,35 +98,6 @@
   }
 }
 
-/* ===== Light mode overrides for hardcoded dark colors ===== */
-html:not(.dark) .text-white { color: hsl(var(--foreground)); }
-html:not(.dark) .bg-primary .text-white,
-html:not(.dark) [class*="bg-black"] .text-white { color: #fff; }
-
-html:not(.dark) .text-white\/25 { color: hsl(var(--muted-foreground) / 0.4); }
-html:not(.dark) .text-white\/30 { color: hsl(var(--muted-foreground) / 0.5); }
-html:not(.dark) .text-white\/40 { color: hsl(var(--muted-foreground)); }
-html:not(.dark) .text-white\/45 { color: hsl(var(--muted-foreground)); }
-html:not(.dark) .text-white\/50 { color: hsl(var(--muted-foreground)); }
-html:not(.dark) .text-white\/60 { color: hsl(var(--muted-foreground)); }
-html:not(.dark) .text-white\/70 { color: hsl(var(--foreground) / 0.7); }
-html:not(.dark) .text-white\/80 { color: hsl(var(--foreground) / 0.8); }
-
-html:not(.dark) .bg-white\/5 { background-color: hsl(var(--muted) / 0.5); }
-html:not(.dark) .bg-white\/10 { background-color: hsl(var(--muted) / 0.8); }
-html:not(.dark) .hover\:bg-white\/5:hover { background-color: hsl(var(--muted) / 0.5); }
-html:not(.dark) .hover\:bg-white\/10:hover { background-color: hsl(var(--muted) / 0.8); }
-
-html:not(.dark) .border-white\/5 { border-color: hsl(var(--border)); }
-html:not(.dark) .border-white\/10 { border-color: hsl(var(--border)); }
-
-html:not(.dark) .bg-\[\#0E1013\] { background-color: hsl(var(--background)); }
-html:not(.dark) .bg-\[\#0E1013\]\/80 { background-color: hsl(var(--background) / 0.8); }
-html:not(.dark) .bg-\[\#0E1013\]\/60 { background-color: hsl(var(--background) / 0.6); }
-html:not(.dark) .bg-\[\#1F2228\] { background-color: hsl(var(--card)); }
-html:not(.dark) .bg-\[\#14171B\] { background-color: hsl(var(--muted)); }
-html:not(.dark) .hover\:bg-\[\#2A2D33\]:hover { background-color: hsl(var(--muted)); }
-
 /* ===== Leaflet theme-aware overrides ===== */
 .leaflet-container { background: hsl(var(--background)) !important; font-family: ui-sans-serif, system-ui, sans-serif; }
 .leaflet-control-attribution { background: hsl(var(--background) / 0.7) !important; color: hsl(var(--muted-foreground) / 0.5) !important; font-size: 10px !important; }

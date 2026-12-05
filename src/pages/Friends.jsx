@@ -80,9 +80,9 @@ export default function Friends() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#0E1013] flex flex-col items-center justify-center p-6">
-        <p className="text-white/60 mb-4">Bitte anmelden.</p>
-        <button onClick={() => navigate('/login')} className="bg-[#FF8A00] text-white px-6 py-2.5 rounded-lg">Anmelden</button>
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6">
+        <p className="text-muted-foreground mb-4">Bitte anmelden.</p>
+        <button onClick={() => navigate('/login')} className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full">Anmelden</button>
       </div>
     );
   }
@@ -94,20 +94,20 @@ export default function Friends() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0E1013] pt-[calc(env(safe-area-inset-top)_+_1rem)] pb-24">
+    <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)_+_1rem)] pb-24">
       <div className="max-w-lg mx-auto px-4 space-y-4">
         <div className="flex items-center gap-3 mb-2">
-          <button onClick={() => navigate(-1)} className="w-11 h-11 flex items-center justify-center text-white/60 hover:text-white">
+          <button onClick={() => navigate(-1)} className="w-11 h-11 flex items-center justify-center text-muted-foreground hover:text-foreground">
             <ArrowLeft size={22} />
           </button>
-          <h1 className="text-white text-lg font-bold">Freunde</h1>
+          <h1 className="text-foreground text-lg font-bold">Freunde</h1>
         </div>
 
         <div className="flex gap-2">
           {tabs.map((t) => (
             <button key={t.id} onClick={() => setTab(t.id)}
               className={`flex-1 py-2 rounded-lg text-sm font-medium transition-colors ${
-                tab === t.id ? 'bg-[#FF8A00] text-white' : 'bg-[#1F2228] text-white/60'
+                tab === t.id ? 'bg-primary text-primary-foreground' : 'bg-card text-muted-foreground'
               }`}>
               {t.label}
             </button>
@@ -116,21 +116,21 @@ export default function Friends() {
 
         {loading ? (
           <div className="flex justify-center py-12">
-            <div className="w-8 h-8 border-4 border-white/10 border-t-[#FF8A00] rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-border border-t-primary rounded-full animate-spin" />
           </div>
         ) : tab === 'friends' ? (
           <div className="space-y-2">
             {friends.length === 0 ? (
-              <p className="text-white/40 text-sm text-center py-8">Noch keine Freunde. Suche nach Benutzernamen!</p>
+              <p className="text-muted-foreground text-sm text-center py-8">Noch keine Freunde. Suche nach Benutzernamen!</p>
             ) : friends.map((f) => (
-              <div key={f.id} className="bg-[#1F2228] rounded-xl p-3 flex items-center gap-3">
+              <div key={f.id} className="bg-card rounded-2xl border border-border p-3 flex items-center gap-3">
                 <button onClick={() => navigate(`/u/${f.friend_id}`)} className="flex items-center gap-3 flex-1 min-w-0 text-left">
-                  <div className="w-10 h-10 rounded-full bg-[#FF8A00]/20 flex items-center justify-center text-[#FF8A00] font-bold shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold shrink-0">
                     {f.username?.[0]?.toUpperCase()}
                   </div>
-                  <span className="text-white text-sm font-medium truncate">{f.username}</span>
+                  <span className="text-foreground text-sm font-medium truncate">{f.username}</span>
                 </button>
-                <button onClick={() => handleRemove(f.friend_id)} className="w-9 h-9 flex items-center justify-center text-red-400/60 hover:text-red-400 hover:bg-red-500/10 rounded-lg">
+                <button onClick={() => handleRemove(f.friend_id)} className="w-9 h-9 flex items-center justify-center text-red-600 dark:text-red-400/60 hover:text-red-400 hover:bg-red-500/10 rounded-lg">
                   <UserMinus size={16} />
                 </button>
               </div>
@@ -140,17 +140,17 @@ export default function Friends() {
           <div className="space-y-3">
             {incoming.length > 0 && (
               <>
-                <p className="text-white/40 text-xs uppercase tracking-wide">Eingehend</p>
+                <p className="text-muted-foreground text-xs uppercase tracking-wide">Eingehend</p>
                 {incoming.map((r) => (
-                  <div key={r.id} className="bg-[#1F2228] rounded-xl p-3 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#FF8A00]/20 flex items-center justify-center text-[#FF8A00] font-bold shrink-0">
+                  <div key={r.id} className="bg-card rounded-2xl border border-border p-3 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold shrink-0">
                       {r.to_username?.[0]?.toUpperCase()}
                     </div>
-                    <span className="text-white text-sm font-medium flex-1 truncate">{r.to_username}</span>
-                    <button onClick={() => handleRespond(r.id, true)} className="w-9 h-9 flex items-center justify-center bg-[#FF8A00]/20 text-[#FF8A00] rounded-lg hover:bg-[#FF8A00]/30">
+                    <span className="text-foreground text-sm font-medium flex-1 truncate">{r.to_username}</span>
+                    <button onClick={() => handleRespond(r.id, true)} className="w-9 h-9 flex items-center justify-center bg-primary/20 text-primary rounded-lg hover:bg-primary/30">
                       <Check size={16} />
                     </button>
-                    <button onClick={() => handleRespond(r.id, false)} className="w-9 h-9 flex items-center justify-center bg-white/5 text-white/40 rounded-lg hover:bg-white/10">
+                    <button onClick={() => handleRespond(r.id, false)} className="w-9 h-9 flex items-center justify-center bg-muted/60 text-muted-foreground rounded-lg hover:bg-muted">
                       <X size={16} />
                     </button>
                   </div>
@@ -159,49 +159,49 @@ export default function Friends() {
             )}
             {outgoing.length > 0 && (
               <>
-                <p className="text-white/40 text-xs uppercase tracking-wide mt-4">Ausgehend</p>
+                <p className="text-muted-foreground text-xs uppercase tracking-wide mt-4">Ausgehend</p>
                 {outgoing.map((r) => (
-                  <div key={r.id} className="bg-[#1F2228] rounded-xl p-3 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/60 font-bold shrink-0">
+                  <div key={r.id} className="bg-card rounded-2xl border border-border p-3 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-muted-foreground font-bold shrink-0">
                       {r.to_username?.[0]?.toUpperCase()}
                     </div>
-                    <span className="text-white/60 text-sm flex-1 truncate">{r.to_username}</span>
-                    <span className="text-white/30 text-xs">Ausstehend</span>
+                    <span className="text-muted-foreground text-sm flex-1 truncate">{r.to_username}</span>
+                    <span className="text-muted-foreground/70 text-xs">Ausstehend</span>
                   </div>
                 ))}
               </>
             )}
             {incoming.length === 0 && outgoing.length === 0 && (
-              <p className="text-white/40 text-sm text-center py-8">Keine Anfragen.</p>
+              <p className="text-muted-foreground text-sm text-center py-8">Keine Anfragen.</p>
             )}
           </div>
         ) : (
           <div className="space-y-3">
-            <div className="flex items-center bg-[#1F2228] rounded-lg px-3 h-11">
-              <Search size={18} className="text-white/40" />
+            <div className="flex items-center bg-card rounded-lg px-3 h-11">
+              <Search size={18} className="text-muted-foreground" />
               <input
                 value={searchQuery}
                 onChange={(e) => handleSearch(e.target.value)}
                 placeholder="Benutzername suchen..."
-                className="flex-1 bg-transparent text-white text-sm px-2 focus:outline-none"
+                className="flex-1 bg-transparent text-foreground text-sm px-2 focus:outline-none"
               />
-              {searching && <Loader2 size={16} className="text-white/40 animate-spin" />}
+              {searching && <Loader2 size={16} className="text-muted-foreground animate-spin" />}
             </div>
             {searchResults.map((u) => (
-              <div key={u.user_id} className="bg-[#1F2228] rounded-xl p-3 flex items-center gap-3">
+              <div key={u.user_id} className="bg-card rounded-2xl border border-border p-3 flex items-center gap-3">
                 <button onClick={() => navigate(`/u/${u.user_id}`)} className="flex items-center gap-3 flex-1 min-w-0 text-left">
-                  <div className="w-10 h-10 rounded-full bg-[#FF8A00]/20 flex items-center justify-center text-[#FF8A00] font-bold shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold shrink-0">
                     {u.username?.[0]?.toUpperCase()}
                   </div>
-                  <span className="text-white text-sm font-medium truncate">{u.username}</span>
+                  <span className="text-foreground text-sm font-medium truncate">{u.username}</span>
                 </button>
-                <button onClick={() => handleSendRequest(u.user_id)} className="w-9 h-9 flex items-center justify-center bg-[#FF8A00]/20 text-[#FF8A00] rounded-lg hover:bg-[#FF8A00]/30">
+                <button onClick={() => handleSendRequest(u.user_id)} className="w-9 h-9 flex items-center justify-center bg-primary/20 text-primary rounded-lg hover:bg-primary/30">
                   <UserPlus size={16} />
                 </button>
               </div>
             ))}
             {searchQuery.length >= 2 && !searching && searchResults.length === 0 && (
-              <p className="text-white/40 text-sm text-center py-4">Keine Nutzer gefunden.</p>
+              <p className="text-muted-foreground text-sm text-center py-4">Keine Nutzer gefunden.</p>
             )}
           </div>
         )}

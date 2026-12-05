@@ -28,27 +28,27 @@ export default function ProfileSettings({ profile, onUpdate }) {
   return (
     <div className="space-y-3">
       <div>
-        <label className="text-white/40 text-sm mb-1 block">Stadt (für lokales Ranking)</label>
+        <label className="text-muted-foreground text-sm mb-1 block">Stadt (für lokales Ranking)</label>
         <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="z.B. Berlin"
-          className="w-full bg-[#0E1013] text-white px-3 py-2.5 rounded-lg border border-white/10 focus:outline-none text-sm" />
+          className="w-full bg-background text-foreground px-3 py-2.5 rounded-lg border border-border focus:outline-none text-sm" />
       </div>
       <div>
-        <label className="text-white/40 text-sm mb-1 block">Region</label>
+        <label className="text-muted-foreground text-sm mb-1 block">Region</label>
         <input value={region} onChange={(e) => setRegion(e.target.value)} placeholder="z.B. Berlin"
-          className="w-full bg-[#0E1013] text-white px-3 py-2.5 rounded-lg border border-white/10 focus:outline-none text-sm" />
+          className="w-full bg-background text-foreground px-3 py-2.5 rounded-lg border border-border focus:outline-none text-sm" />
       </div>
       <div>
-        <label className="text-white/40 text-sm mb-1 block">Bio</label>
+        <label className="text-muted-foreground text-sm mb-1 block">Bio</label>
         <textarea value={bio} onChange={(e) => setBio(e.target.value)} placeholder="Kurze Beschreibung" rows={2}
-          className="w-full bg-[#0E1013] text-white px-3 py-2.5 rounded-lg border border-white/10 focus:outline-none resize-none text-sm select-text" />
+          className="w-full bg-background text-foreground px-3 py-2.5 rounded-lg border border-border focus:outline-none resize-none text-sm select-text" />
       </div>
       <label className="flex items-center gap-2 cursor-pointer">
         <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)}
           className="w-4 h-4 accent-[#FF8A00]" />
-        <span className="text-white/60 text-sm">Profil öffentlich sichtbar</span>
+        <span className="text-muted-foreground text-sm">Profil öffentlich sichtbar</span>
       </label>
       <button onClick={handleSave} disabled={saving}
-        className="w-full bg-[#FF8A00] text-white py-2.5 rounded-lg font-medium disabled:opacity-40 flex items-center justify-center gap-2 hover:bg-[#FF9D1A] transition-colors text-sm">
+        className="w-full bg-primary text-primary-foreground py-2.5 rounded-full font-medium disabled:opacity-40 flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors text-sm">
         {saving && <Loader2 size={16} className="animate-spin" />} Speichern
       </button>
     </div>
