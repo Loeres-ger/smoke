@@ -26,12 +26,20 @@ export default function Friends() {
         api.entities.FriendshipRequest.filter({ to_id: user.id, status: 'pending' }),
         api.entities.FriendshipRequest.filter({ created_by_id: user.id, status: 'pending' }),
       ]);
-      const allFriends = [
-        ...f1.map((f) => ({ id: f.id, friend_id: f.friend_id, username: f.friend_username })),
-        ...f2.map((f) => ({ id: f.id, friend_id: f.created_by_id, username: f.friend_username, reverse: true })),
-      ];
-      setFriends(allFriends);
-      setIncoming(inc);
+      // A friendship is stored once per direction, and the stored names are the
+      // *recipient's*, so names come from the profiles and each friend appears once.
+      const otherIds = [...new Set([
+        ...f1.map((f) => f.friend_id), ...f2.map((f) => f.created_by_id), ...inc.map((r) => r.created_by_id),
+      ])];
+      const profiles = otherIds.length
+        ? await api.entities.UserProfile.filter({ created_by_id: { $in: otherIds } })
+        : [];
+      const nameOf = new Map(profiles.map((p) => [p.created_by_id, p.username]));
+      const byFriend = new Map();
+      for (const f of f1) byFriend.set(f.friend_id, { id: f.id, friend_id: f.friend_id });
+      for (const f of f2) if (!byFriend.has(f.created_by_id)) byFriend.set(f.created_by_id, { id: f.id, friend_id: f.created_by_id, reverse: true });
+      setFriends([...byFriend.values()].map((f) => ({ ...f, username: nameOf.get(f.friend_id) || 'Nutzer' })));
+      setIncoming(inc.map((r) => ({ ...r, from_username: nameOf.get(r.created_by_id) || 'Nutzer' })));
       setOutgoing(out);
     } catch (err) { /* ignore */ } finally { setLoading(false); }
   };
@@ -103,11 +111,11 @@ export default function Friends() {
           <h1 className="text-foreground text-lg font-bold">Freunde</h1>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex rounded-full bg-muted p-1">
           {tabs.map((t) => (
             <button key={t.id} onClick={() => setTab(t.id)}
-              className={`flex-1 py-2 rounded-lg text-sm font-medium transition-colors ${
-                tab === t.id ? 'bg-primary text-primary-foreground' : 'bg-card text-muted-foreground'
+              className={`flex-1 rounded-full py-2 text-sm font-medium transition-all ${
+                tab === t.id ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
               }`}>
               {t.label}
             </button>
@@ -144,9 +152,9 @@ export default function Friends() {
                 {incoming.map((r) => (
                   <div key={r.id} className="bg-card rounded-2xl border border-border p-3 flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold shrink-0">
-                      {r.to_username?.[0]?.toUpperCase()}
+                      {r.from_username?.[0]?.toUpperCase()}
                     </div>
-                    <span className="text-foreground text-sm font-medium flex-1 truncate">{r.to_username}</span>
+                    <span className="text-foreground text-sm font-medium flex-1 truncate">{r.from_username}</span>
                     <button onClick={() => handleRespond(r.id, true)} className="w-9 h-9 flex items-center justify-center bg-primary/20 text-primary rounded-lg hover:bg-primary/30">
                       <Check size={16} />
                     </button>

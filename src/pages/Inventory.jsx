@@ -29,10 +29,13 @@ export default function Inventory() {
         api.entities.TradeOffer.filter({ status: 'pending' }),
       ]);
       setItems(inventory.data.items || []);
-      setFriends([
-        ...f1.map((f) => ({ friend_id: f.friend_id, username: f.friend_username })),
-        ...f2.map((f) => ({ friend_id: f.created_by_id, username: f.friend_username })),
-      ]);
+      // One entry per friend; stored names belong to the recipient, so names come from the profiles.
+      const friendIds = [...new Set([...f1.map((f) => f.friend_id), ...f2.map((f) => f.created_by_id)])];
+      const profiles = friendIds.length
+        ? await api.entities.UserProfile.filter({ created_by_id: { $in: friendIds } })
+        : [];
+      const nameOf = new Map(profiles.map((p) => [p.created_by_id, p.username]));
+      setFriends(friendIds.map((id) => ({ friend_id: id, username: nameOf.get(id) || 'Nutzer' })));
       setIncoming(openOffers.filter((o) => o.to_user_id === user.id));
       setOutgoing(openOffers.filter((o) => o.from_user_id === user.id));
     } catch (err) { /* ignore */ } finally { setLoading(false); }
