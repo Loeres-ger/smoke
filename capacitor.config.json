@@ -1,0 +1,9 @@
+{
+  "appId": "app.kippenradar.smoke",
+  "appName": "Smoke",
+  "webDir": "dist",
+  "backgroundColor": "#0E1013",
+  "android": {
+    "allowMixedContent": false
+  }
+}

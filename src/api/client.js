@@ -4,6 +4,7 @@
 //   api.functions.invoke  Edge Functions in supabase/functions
 //   api.integrations.Core file uploads
 import { createClient } from '@supabase/supabase-js';
+import { Capacitor } from '@capacitor/core';
 import { makeEntities, ApiError } from '../../supabase/functions/_shared/entities.js';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
@@ -17,6 +18,11 @@ export const supabase = createClient(url, anonKey);
 
 // Where supabase-js keeps the login session in localStorage (listed on /cookies).
 export const SUPABASE_STORAGE_KEY = `sb-${new URL(url).hostname.split('.')[0]}-auth-token`;
+
+// Where links in Smoke e-mails lead: in the Android app a custom scheme opens
+// the app itself (see AndroidManifest.xml), on the web the current site.
+export const APP_LINK_SCHEME = 'app.kippenradar.smoke';
+const appLinkBase = () => (Capacitor.isNativePlatform() ? `${APP_LINK_SCHEME}:/` : window.location.origin);
 
 const PUBLIC_BUCKET = 'public-files';
 const PRIVATE_BUCKET = 'private-files';
@@ -109,7 +115,7 @@ const auth = {
   },
   async resetPasswordRequest(email) {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: `${appLinkBase()}/reset-password`,
     });
     if (error) fail(error);
   },
