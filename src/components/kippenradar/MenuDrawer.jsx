@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '@/api/client';
 import { Menu, X, LogOut, Settings, Shield, Trash2, User as UserIcon, AlertTriangle, Users, Trophy, ShoppingBag, Package, Camera } from 'lucide-react';
+import { LegalLinks } from '@/components/legal/LegalPage';
 import { toast } from '@/components/ui/use-toast';
 
 export default function MenuDrawer() {
@@ -162,6 +163,9 @@ export default function MenuDrawer() {
                   Konto löschen
                 </button>
               )}
+            </div>
+            <div className="mt-auto border-t border-border px-5 py-4">
+              <LegalLinks />
             </div>
           </div>
         </div>

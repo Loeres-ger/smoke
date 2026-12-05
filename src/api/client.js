@@ -15,6 +15,9 @@ if (!url || !anonKey) {
 
 export const supabase = createClient(url, anonKey);
 
+// Where supabase-js keeps the login session in localStorage (listed on /cookies).
+export const SUPABASE_STORAGE_KEY = `sb-${new URL(url).hostname.split('.')[0]}-auth-token`;
+
 const PUBLIC_BUCKET = 'public-files';
 const PRIVATE_BUCKET = 'private-files';
 

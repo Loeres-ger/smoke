@@ -5,6 +5,7 @@ import { ChevronLeft } from 'lucide-react';
 import AccountSection from '@/components/settings/AccountSection';
 import AppearanceSection from '@/components/settings/AppearanceSection';
 import MapSection from '@/components/settings/MapSection';
+import { LegalLinks } from '@/components/legal/LegalPage';
 
 export default function Settings() {
   const { user } = useAuth();
@@ -28,9 +29,11 @@ export default function Settings() {
         <div>
           <h2 className="text-foreground text-lg font-semibold mb-4">Datenschutz & Rechtliches</h2>
           <div className="bg-card rounded-xl border border-border p-4">
-            <p className="text-muted-foreground text-sm leading-relaxed select-text">
-              Deine Einstellungen werden lokal und mit deinem Account synchronisiert. Automaten- und Standortdaten werden ausschließlich zur Anzeige auf der Karte verwendet.
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Smoke setzt keine Cookies und nutzt kein Tracking. Dein Konto kannst du oben unter „Account“ jederzeit
+              vollständig löschen.
             </p>
+            <LegalLinks className="mt-3 text-sm" />
           </div>
         </div>
       </div>

@@ -19,6 +19,7 @@ export default function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [isAdult, setIsAdult] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [showOtp, setShowOtp] = useState(false);
@@ -257,7 +258,22 @@ export default function Register() {
             />
           </div>
         </div>
-        <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
+        <label htmlFor="adult" className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-background p-3 text-sm">
+          <input
+            id="adult"
+            type="checkbox"
+            checked={isAdult}
+            onChange={(e) => setIsAdult(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]"
+            required
+          />
+          <span className="text-foreground/85">Ich bin mindestens 18 Jahre alt.</span>
+        </label>
+        <p className="text-xs leading-snug text-muted-foreground">
+          Mit der Registrierung gelten unsere <Link to="/datenschutz" className="text-primary underline">Datenschutzerklärung</Link> und
+          die Hinweise im <Link to="/impressum" className="text-primary underline">Impressum</Link>.
+        </p>
+        <Button type="submit" className="w-full h-12 font-medium" disabled={loading || !isAdult}>
           {loading ? (
             <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />

@@ -32,6 +32,10 @@ import Inventory from '@/pages/Inventory';
 import Feed from '@/pages/Feed';
 import SettingsPage from '@/pages/Settings';
 import Maintenance from '@/pages/Maintenance';
+import Impressum from '@/pages/legal/Impressum';
+import Datenschutz from '@/pages/legal/Datenschutz';
+import Cookies from '@/pages/legal/Cookies';
+import StorageNotice from '@/components/legal/StorageNotice';
 import { ThemeProvider } from '@/lib/ThemeContext';
 
 const AuthenticatedApp = () => {
@@ -58,7 +62,9 @@ const AuthenticatedApp = () => {
   }
 
   // Maintenance mode: show maintenance page for non-admins
-  if (appSettings?.maintenance_mode && user?.role !== 'admin') {
+  // Legal pages stay reachable during maintenance.
+  const legalPage = ['/impressum', '/datenschutz', '/cookies'].includes(window.location.pathname);
+  if (appSettings?.maintenance_mode && user?.role !== 'admin' && !legalPage) {
     return <Maintenance message={appSettings.maintenance_message} />;
   }
 
@@ -71,6 +77,9 @@ const AuthenticatedApp = () => {
         <Route path="/register" element={<PageTransition><Register /></PageTransition>} />
         <Route path="/forgot-password" element={<PageTransition><ForgotPassword /></PageTransition>} />
         <Route path="/reset-password" element={<PageTransition><ResetPassword /></PageTransition>} />
+        <Route path="/impressum" element={<PageTransition><Impressum /></PageTransition>} />
+        <Route path="/datenschutz" element={<PageTransition><Datenschutz /></PageTransition>} />
+        <Route path="/cookies" element={<PageTransition><Cookies /></PageTransition>} />
         <Route path="/" element={<PageTransition><Home /></PageTransition>} />
         <Route path="/settings" element={<PageTransition><SettingsPage /></PageTransition>} />
       <Route path="/profile" element={<PageTransition><Profile /></PageTransition>} />
@@ -94,6 +103,7 @@ const AuthenticatedApp = () => {
         <Route path="*" element={<PageTransition><PageNotFound /></PageTransition>} />
       </Routes>
       <BottomNav />
+      <StorageNotice />
     </>
   );
 };

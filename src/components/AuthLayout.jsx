@@ -1,4 +1,5 @@
 import React from "react";
+import { LegalLinks } from "@/components/legal/LegalPage";
 
 export default function AuthLayout({ icon: Icon, title, subtitle, footer, children }) {
   return (
@@ -17,6 +18,7 @@ export default function AuthLayout({ icon: Icon, title, subtitle, footer, childr
         {footer && (
           <p className="text-center text-sm text-muted-foreground mt-6">{footer}</p>
         )}
+        <LegalLinks className="mt-8 justify-center" />
       </div>
     </div>
   );
