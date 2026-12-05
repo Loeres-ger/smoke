@@ -8,8 +8,11 @@ export default function SearchBar({ onSelectLocation }) {
   const [open, setOpen] = useState(false);
   const debounceRef = useRef(null);
   const containerRef = useRef(null);
+  // The text a picked result put into the field; it must not start a new search.
+  const pickedRef = useRef(null);
 
   useEffect(() => {
+    if (query === pickedRef.current) return;
     if (!query.trim() || query.trim().length < 3) {
       setResults([]);
       setOpen(false);
@@ -38,7 +41,9 @@ export default function SearchBar({ onSelectLocation }) {
   const handleSelect = (r) => {
     const lat = parseFloat(r.lat);
     const lon = parseFloat(r.lon);
-    setQuery(r.display_name.split(',').slice(0, 2).join(','));
+    const label = r.display_name.split(',').slice(0, 2).join(',');
+    pickedRef.current = label;
+    setQuery(label);
     setOpen(false);
     onSelectLocation([lat, lon]);
   };
