@@ -52,7 +52,9 @@ const NO_TOBACCO_REPORT_LIMIT = 2;
 const CELL_SIZE = 0.02;
 const SEARCH_RADIUS = 5000;
 const CACHE_HOURS = 24;
-const OVERPASS_TIMEOUT_MS = 60000;
+const OVERPASS_TIMEOUT_MS = 100000;
+const OVERPASS_ATTEMPTS = 4;
+const DUPLICATE_RADIUS_M = 60;
 
 const OVERPASS_ENDPOINTS = [
   'https://overpass.private.coffee/api/interpreter',
@@ -81,30 +83,65 @@ function buildQuery(lat, lon, r) {
 
 // Asks all Overpass servers at once and takes the first good answer; the
 // public servers are often overloaded, so a single one is not reliable.
+// Overpass reports some failures with HTTP 200 (an HTML page, or JSON with a
+// "runtime error" remark), so the body is checked too, and the whole race is
+// retried a few times.
 async function queryOverpass(query) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), OVERPASS_TIMEOUT_MS);
-  try {
-    return await Promise.any(OVERPASS_ENDPOINTS.map(async (endpoint) => {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        signal: controller.signal,
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          // overpass-api.de rejects requests without a User-Agent.
-          'User-Agent': 'Smoke-App/1.0',
-        },
-        body: 'data=' + encodeURIComponent(query),
-      });
-      if (!response.ok) throw new Error(`${endpoint} returned ${response.status}`);
-      return await response.json();
-    }));
-  } catch {
-    throw new Error('OpenStreetMap-Server sind gerade nicht erreichbar.');
-  } finally {
-    clearTimeout(timer);
-    controller.abort();
+  const deadline = Date.now() + OVERPASS_TIMEOUT_MS;
+  for (let attempt = 0; attempt < OVERPASS_ATTEMPTS && Date.now() < deadline; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, 1500 * attempt));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), Math.max(0, deadline - Date.now()));
+    try {
+      return await Promise.any(OVERPASS_ENDPOINTS.map(async (endpoint) => {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          signal: controller.signal,
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            // overpass-api.de rejects requests without a User-Agent.
+            'User-Agent': 'Smoke-App/1.0',
+          },
+          body: 'data=' + encodeURIComponent(query),
+        });
+        if (!response.ok) throw new Error(`${endpoint} returned ${response.status}`);
+        const data = JSON.parse(await response.text());
+        if (/error/i.test(data.remark || '')) throw new Error(`${endpoint}: ${data.remark}`);
+        return data;
+      }));
+    } catch {
+      // Try the next round.
+    } finally {
+      clearTimeout(timer);
+      controller.abort();
+    }
   }
+  throw new Error('OpenStreetMap-Server sind gerade nicht erreichbar.');
+}
+
+// A petrol station and its shop are often mapped separately; keep one marker
+// per brand within DUPLICATE_RADIUS_M metres.
+function dropNearbyDuplicates(shops) {
+  const kept = [];
+  for (const shop of shops) {
+    const twin = shop.brand && kept.find((k) => k.brand === shop.brand &&
+      distanceMeters(k.latitude, k.longitude, shop.latitude, shop.longitude) < DUPLICATE_RADIUS_M);
+    if (!twin) {
+      kept.push(shop);
+      continue;
+    }
+    const hours = twin.opening_hours || shop.opening_hours;
+    if (shop.shop_type === 'fuel' && twin.shop_type !== 'fuel') Object.assign(twin, shop);
+    twin.opening_hours = hours;
+  }
+  return kept;
+}
+
+function distanceMeters(lat1, lon1, lat2, lon2) {
+  const rad = Math.PI / 180;
+  const x = (lon2 - lon1) * rad * Math.cos(((lat1 + lat2) / 2) * rad);
+  const y = (lat2 - lat1) * rad;
+  return Math.sqrt(x * x + y * y) * 6371000;
 }
 
 // Why we are sure this place sells tobacco, or null when we are not.
@@ -130,12 +167,16 @@ function berlinNow() {
   return new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
 }
 
+// Without a limit, getNextChange searches years ahead for hours that never
+// change (e.g. "24/7"), which blows the Edge Function's CPU budget.
+const NEXT_CHANGE_LIMIT_MS = 8 * 24 * 3600 * 1000;
+
 function openingStatus(value, now) {
   if (!value) return { status: 'unknown', next_change: null };
   try {
     const oh = new OpeningHours(value, { address: { country_code: 'de', state: '' } });
     const open = oh.getState(now);
-    const next = oh.getNextChange(now);
+    const next = oh.getNextChange(now, new Date(now.getTime() + NEXT_CHANGE_LIMIT_MS));
     const minutesToChange = next ? (next - now) / 60000 : Infinity;
     const status = open ? (minutesToChange <= 60 ? 'closing_soon' : 'open') : 'closed';
     const nextChange = next ? next.toTimeString().slice(0, 5) : null;
@@ -194,7 +235,7 @@ async function shopsForCell(lat, lon) {
 
   try {
     const data = await queryOverpass(buildQuery(cellLat, cellLon, SEARCH_RADIUS));
-    const shops = toShops(data.elements || []);
+    const shops = dropNearbyDuplicates(toShops(data.elements || []));
     await service.from('osm_shop_cache').upsert({ cell, shops, fetched_at: new Date().toISOString() });
     return shops;
   } catch (error) {
@@ -223,12 +264,18 @@ export default async function(req) {
       for (const r of reports) counts.set(r.osm_id, (counts.get(r.osm_id) || 0) + 1);
     }
 
-    // Opening state depends on the current time, so it is never cached.
+    // Opening state depends on the current time, so it is never cached; chains
+    // share the same hours, so each distinct value is evaluated once.
     const now = berlinNow();
+    const statusByHours = new Map();
+    const statusOf = (hours) => {
+      if (!statusByHours.has(hours)) statusByHours.set(hours, openingStatus(hours, now));
+      return statusByHours.get(hours);
+    };
     return Response.json({
       shops: shops
         .filter((s) => (counts.get(s.osm_id) || 0) < NO_TOBACCO_REPORT_LIMIT)
-        .map((s) => ({ ...s, ...openingStatus(s.opening_hours, now) })),
+        .map((s) => ({ ...s, ...statusOf(s.opening_hours) })),
     });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 502 });
