@@ -45,7 +45,7 @@ Smoke richtet sich ausschließlich an Erwachsene ab 18 Jahren. Die App verkauft 
 
 ## Pflichtpunkte von Google, die noch offen sind
 
-1. **Öffentliche Datenschutzerklärung:** Google verlangt einen öffentlich erreichbaren Link. Die Netlify-Seite ist aktuell geschützt; mindestens `/datenschutz` muss öffentlich erreichbar sein.
+1. **Öffentliche Datenschutzerklärung:** Google verlangt einen öffentlich erreichbaren Link: https://loeres-ger.github.io/smoke/datenschutz
 2. **Konto-Löschung im Web:** Zusätzlich zur Löschung in der App verlangt Google einen Web-Link, über den man die Löschung beantragen kann (z. B. eine öffentliche Seite mit Anleitung und Kontakt-E-Mail).
 3. **Testphase für neue Privatkonten:** Neue persönliche Entwicklerkonten müssen die App vor der Veröffentlichung mindestens 14 Tage lang mit mindestens 12 Testern im geschlossenen Test laufen lassen.
 4. **Tabak-Richtlinie:** Google erlaubt keine Apps, die den Verkauf von Tabak ermöglichen oder den Konsum fördern. Smoke verkauft nichts; das Belohnen von Meldungen und die Titel könnten in der Prüfung aber als „Förderung“ gewertet werden. Ablehnung ist möglich.

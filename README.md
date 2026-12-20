@@ -58,3 +58,14 @@ network address Vite prints. Note that phones only allow location access over HT
 Add a new file in `supabase/migrations/` (e.g. `npx supabase migration new add_xyz`),
 then run `npx supabase db push`. After changing a function, deploy it with
 `npx supabase functions deploy <name>`.
+
+## Website (GitHub Pages)
+
+Every push to `main` builds the app and publishes it at
+https://loeres-ger.github.io/smoke/ (`.github/workflows/pages.yml`). The build
+reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from the repository
+variables (Settings → Secrets and variables → Actions → Variables) and serves
+the app below `/smoke/`.
+
+`.github/workflows/keepalive.yml` reads one row from Supabase every day, so the
+free project is not paused after 7 days without traffic.
