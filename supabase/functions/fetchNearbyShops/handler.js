@@ -254,15 +254,20 @@ export default async function(req) {
 
     const shops = await shopsForCell(latitude, longitude);
 
-    // Drop places the community has repeatedly reported as not selling tobacco.
-    const counts = new Map();
+    // Drop places several different people reported as not selling tobacco;
+    // repeated reports by one person count once.
+    const reporters = new Map();
     if (shops.length > 0) {
       const reports = await api.asServiceRole.entities.ShopReport.filter({
         report_type: 'no_tobacco',
         osm_id: { $in: shops.map((s) => s.osm_id) },
       });
-      for (const r of reports) counts.set(r.osm_id, (counts.get(r.osm_id) || 0) + 1);
+      for (const r of reports) {
+        if (!reporters.has(r.osm_id)) reporters.set(r.osm_id, new Set());
+        reporters.get(r.osm_id).add(r.created_by_id);
+      }
     }
+    const counts = new Map([...reporters].map(([id, people]) => [id, people.size]));
 
     // Opening state depends on the current time, so it is never cached; chains
     // share the same hours, so each distinct value is evaluated once.

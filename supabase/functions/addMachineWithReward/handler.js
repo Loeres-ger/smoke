@@ -35,8 +35,15 @@ export default async function(req) {
       }
     }
 
+    // Only photos uploaded to our own storage, in the user's folder, are accepted.
+    const photoPrefix = `${Deno.env.get('SUPABASE_URL')}/storage/v1/object/public/public-files/${user.id}/`;
+    if (!String(photo_url).startsWith(photoPrefix)) {
+      return Response.json({ error: 'Ungültiges Foto.' }, { status: 400 });
+    }
+
     // Create the machine
-    const machine = await api.entities.VendingMachine.create({
+    const machine = await api.asServiceRole.entities.VendingMachine.create({
+      created_by_id: user.id,
       name: 'Zigarettenautomat',
       latitude,
       longitude,

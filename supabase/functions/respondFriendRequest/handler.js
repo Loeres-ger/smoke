@@ -25,7 +25,8 @@ export default async function(req) {
       const receiver_username = receiverProfiles[0]?.username || '';
 
       // Create friendship for current user (accepter)
-      await api.entities.Friendship.create({
+      await api.asServiceRole.entities.Friendship.create({
+        created_by_id: user.id,
         friend_id: request.created_by_id,
         friend_username: sender_username,
       });

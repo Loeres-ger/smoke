@@ -20,9 +20,9 @@ export default async function(req) {
     // Find or create the user's profile
     const profiles = await api.asServiceRole.entities.UserProfile.filter({ created_by_id: user.id });
     if (profiles.length > 0) {
-      await api.entities.UserProfile.update(profiles[0].id, { username: validation.normalized });
+      await api.asServiceRole.entities.UserProfile.update(profiles[0].id, { username: validation.normalized });
     } else {
-      await api.entities.UserProfile.create({ username: validation.normalized, points: 0, coins: 0 });
+      await api.asServiceRole.entities.UserProfile.create({ created_by_id: user.id, username: validation.normalized, points: 0, coins: 0 });
     }
 
     return Response.json({ username: validation.normalized });

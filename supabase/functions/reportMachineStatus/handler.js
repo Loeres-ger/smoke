@@ -28,13 +28,17 @@ export default async function(req) {
 
     // Update or create the machine record
     if (machine_id) {
-      await api.entities.VendingMachine.update(machine_id, {
+      const machine = await api.asServiceRole.entities.VendingMachine.get(machine_id);
+      await api.asServiceRole.entities.VendingMachine.update(machine_id, {
         status,
-        report_count: (machine_data?.report_count || 0) + 1,
+        report_count: (machine.report_count || 0) + 1,
       });
     } else if (osm_id && machine_data) {
-      await api.entities.VendingMachine.create({
-        ...machine_data,
+      // Only descriptive OSM fields are taken from the request.
+      const { name, latitude, longitude, address, operator, brand, payment_cash, payment_card } = machine_data;
+      await api.asServiceRole.entities.VendingMachine.create({
+        name, latitude, longitude, address, operator, brand, payment_cash, payment_card,
+        created_by_id: user.id,
         source: 'osm',
         osm_id,
         status,

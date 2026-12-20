@@ -32,7 +32,8 @@ export default async function(req) {
     const targetProfiles = await api.asServiceRole.entities.UserProfile.filter({ created_by_id: to_user_id });
     const to_username = targetProfiles[0]?.username || '';
 
-    await api.entities.FriendshipRequest.create({
+    await api.asServiceRole.entities.FriendshipRequest.create({
+      created_by_id: user.id,
       to_id: to_user_id,
       to_username,
       status: 'pending',
