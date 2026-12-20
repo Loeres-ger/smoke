@@ -4,6 +4,7 @@ import { api } from '@/api/client';
 import { Menu, X, LogOut, Settings, Shield, Trash2, User as UserIcon, AlertTriangle, Users, Trophy, ShoppingBag, Package, Camera } from 'lucide-react';
 import { LegalLinks } from '@/components/legal/LegalPage';
 import { toast } from '@/components/ui/use-toast';
+import { appUrl } from '@/lib/appUrl';
 
 export default function MenuDrawer() {
   const [open, setOpen] = useState(false);
@@ -22,7 +23,7 @@ export default function MenuDrawer() {
   const handleLogout = async () => {
     try {
       await api.auth.logout();
-      window.location.href = '/';
+      window.location.href = appUrl('/');
     } catch (e) {
       toast({ title: 'Abmeldung fehlgeschlagen', variant: 'destructive' });
     }
@@ -42,7 +43,7 @@ export default function MenuDrawer() {
     try {
       await api.entities.User.delete(user.id);
       await api.auth.logout();
-      window.location.href = '/';
+      window.location.href = appUrl('/');
     } catch (err) {
       toast({ title: 'Löschen fehlgeschlagen', variant: 'destructive' });
       setShowDeleteConfirm(false);

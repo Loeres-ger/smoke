@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Lock, Loader2, AlertTriangle } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
+import { appUrl } from "@/lib/appUrl";
 
 export default function ResetPassword() {
   // The reset link from the email signs the user in; without that session the link is invalid.
@@ -30,7 +31,7 @@ export default function ResetPassword() {
     setLoading(true);
     try {
       await api.auth.resetPassword({ newPassword });
-      window.location.href = "/";
+      window.location.href = appUrl("/");
     } catch (err) {
       setError(err.message || "Failed to reset password");
     } finally {

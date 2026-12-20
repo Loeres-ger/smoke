@@ -1,3 +1,5 @@
+import { appUrl } from '@/lib/appUrl';
+
 // Rendered pack artwork (tools/render_packs.py) per pack colour.
 const ARTWORK = {
   blue: 'light-blue',
@@ -8,7 +10,7 @@ const ARTWORK = {
 
 export function packImages(color) {
   const key = ARTWORK[color] || ARTWORK.blue;
-  return { closed: `/packs/${key}-closed.png`, open: `/packs/${key}-open.png` };
+  return { closed: appUrl(`/packs/${key}-closed.png`), open: appUrl(`/packs/${key}-open.png`) };
 }
 
 // Glow behind each pack in the shop and during opening.

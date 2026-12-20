@@ -6,6 +6,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { Capacitor } from '@capacitor/core';
 import { makeEntities, ApiError } from '../../supabase/functions/_shared/entities.js';
+import { appUrl } from '@/lib/appUrl';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -22,7 +23,7 @@ export const SUPABASE_STORAGE_KEY = `sb-${new URL(url).hostname.split('.')[0]}-a
 // Where links in Smoke e-mails lead: in the Android app a custom scheme opens
 // the app itself (see AndroidManifest.xml), on the web the current site.
 export const APP_LINK_SCHEME = 'app.kippenradar.smoke';
-const appLinkBase = () => (Capacitor.isNativePlatform() ? `${APP_LINK_SCHEME}:/` : window.location.origin);
+const appLinkBase = () => (Capacitor.isNativePlatform() ? `${APP_LINK_SCHEME}:/` : window.location.origin + appUrl('/').replace(/\/$/, ''));
 
 const PUBLIC_BUCKET = 'public-files';
 const PRIVATE_BUCKET = 'private-files';
@@ -132,8 +133,9 @@ const auth = {
     // Drop a stale session first, otherwise the app would bounce straight back.
     await supabase.auth.signOut({ scope: 'local' });
     const target = new URL(returnUrl, window.location.origin);
-    const returnTo = target.origin === window.location.origin ? target.pathname + target.search : '/';
-    window.location.href = '/login' + (returnTo !== '/' ? '?returnTo=' + encodeURIComponent(returnTo) : '');
+    const home = appUrl('/');
+    const returnTo = target.origin === window.location.origin ? target.pathname + target.search : home;
+    window.location.href = appUrl('/login') + (returnTo !== home ? '?returnTo=' + encodeURIComponent(returnTo) : '');
   },
 };
 

@@ -3,6 +3,7 @@ import { api } from '@/api/client';
 import { useAuth } from '@/lib/AuthContext';
 import { toast } from '@/components/ui/use-toast';
 import { Mail, Trash2, LogOut, ChevronRight, Loader2, AlertTriangle } from 'lucide-react';
+import { appUrl } from '@/lib/appUrl';
 
 export default function AccountSection({ user }) {
   const { logout, refreshUser } = useAuth();
@@ -45,7 +46,7 @@ export default function AccountSection({ user }) {
     try {
       await api.functions.invoke('deleteUserAccount', {});
       await api.auth.logout();
-      window.location.href = '/';
+      window.location.href = appUrl('/');
     } catch (err) {
       toast({ title: 'Löschen fehlgeschlagen', variant: 'destructive' });
       setShowDeleteConfirm(false);
@@ -57,7 +58,7 @@ export default function AccountSection({ user }) {
   const handleLogout = async () => {
     try {
       await api.auth.logout();
-      window.location.href = '/';
+      window.location.href = appUrl('/');
     } catch (e) {
       toast({ title: 'Abmeldung fehlgeschlagen', variant: 'destructive' });
     }

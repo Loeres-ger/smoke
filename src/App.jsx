@@ -8,6 +8,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
+import { BASE } from '@/lib/appUrl';
 // Add page imports here
 import Home from '@/pages/Home';
 import Login from '@/pages/Login';
@@ -63,7 +64,7 @@ const AuthenticatedApp = () => {
 
   // Maintenance mode: show maintenance page for non-admins
   // Legal pages stay reachable during maintenance.
-  const legalPage = ['/impressum', '/datenschutz', '/cookies'].includes(window.location.pathname);
+  const legalPage = ['/impressum', '/datenschutz', '/cookies'].some((p) => window.location.pathname.endsWith(p));
   if (appSettings?.maintenance_mode && user?.role !== 'admin' && !legalPage) {
     return <Maintenance message={appSettings.maintenance_message} />;
   }
@@ -115,7 +116,7 @@ function App() {
     <AuthProvider>
       <ThemeProvider>
         <QueryClientProvider client={queryClientInstance}>
-        <Router>
+        <Router basename={BASE.replace(/\/$/, '') || undefined}>
           <ScrollToTop />
           <AuthenticatedApp />
         </Router>
