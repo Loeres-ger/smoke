@@ -24,10 +24,12 @@ export default function Datenschutz() {
       <section>
         <h2>2. Aufruf der App (Hosting)</h2>
         <p>
-          Die App wird bei Netlify, Inc. (San Francisco, USA) gehostet. Beim Aufruf verarbeitet Netlify technisch
-          notwendige Zugriffsdaten: IP-Adresse, Zeitpunkt, aufgerufene Datei, Browser-Kennung. Das ist nötig, um die
-          App auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Mit Netlify besteht ein
-          Vertrag zur Auftragsverarbeitung; für Übermittlungen in die USA gelten die EU-Standardvertragsklauseln.
+          Die App wird über GitHub Pages ausgeliefert, einen Dienst der GitHub, Inc. (San Francisco, USA). Beim Aufruf
+          verarbeitet GitHub technisch notwendige Zugriffsdaten: IP-Adresse, Zeitpunkt, aufgerufene Datei,
+          Browser-Kennung. Das ist nötig, um die App auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f
+          DSGVO). GitHub setzt dabei keine Cookies. Übermittlungen in die USA stützen sich auf das EU-US Data Privacy
+          Framework. Näheres steht in der{' '}
+          <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noreferrer">Datenschutzerklärung von GitHub</a>.
         </p>
       </section>
 

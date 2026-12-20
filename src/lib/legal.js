@@ -11,6 +11,6 @@ export const OPERATOR = {
   phone: '',
 };
 
-export const LEGAL_UPDATED = '5. Dezember 2026';
+export const LEGAL_UPDATED = '20. Dezember 2026';
 
 export const isPlaceholder = (value) => typeof value === 'string' && value.startsWith('TODO');
